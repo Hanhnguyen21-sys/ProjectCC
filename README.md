@@ -681,17 +681,17 @@ The ratios and fairness values are averaged across the five individual trials, w
 
 The throughput-ratio and throughput-summary plots show error bars representing the standard deviation across the five trials. The Jain fairness plots show the mean fairness with a shaded ±1 standard-deviation region.
 
-<p><img src="plots/e3/e3_ratio_summary.png"
-alt="E3 throughput ratio versus RTT ratio" width="550"></p>
+<p align="center"><img src="plots/e3/e3_ratio_summary.png"
+alt="E3 throughput ratio versus RTT ratio" width="700"></p>
 
-<p><img src="plots/e3/e3_throughput_summary.png"
-alt="E3 throughput summary" width="550"></p>
+<p align="center"><img src="plots/e3/e3_throughput_summary.png"
+alt="E3 throughput summary" width="700"></p>
 
-<p><img src="plots/e3/e3_jain_reno.png"
-alt="Reno Jain fairness over time" width="550"></p>
+<p align="center"><img src="plots/e3/e3_jain_reno.png"
+alt="Reno Jain fairness over time" width="700"></p>
 
-<p><img src="plots/e3/e3_jain_cubic.png"
-alt="CUBIC Jain fairness over time" width="550"></p>
+<p align="center"><img src="plots/e3/e3_jain_cubic.png"
+alt="CUBIC Jain fairness over time" width="700"></p>
 
 ### Discussion
 
