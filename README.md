@@ -655,7 +655,7 @@ The reported Jain value for each trial is the mean of the sliding-window fairnes
 
 ### Five-trial summary
 
-| Algorithm | Throughput ratio \($x_0$/$x_1$\) | RTT ratio \($RTT_1$/$RTT_0$\) | Jain fairness |
+| Algorithm | Throughput ratio \(x_0/x_1\) | RTT ratio \(RTT_1/RTT_0\) | Jain fairness |
 |---|---:|---:|---:|
 | Reno | 3.081 ± 0.538 | 2.964 ± 0.013 | 0.800 ± 0.038 |
 | CUBIC | 1.325 ± 0.273 | 2.742 ± 0.009 | 0.951 ± 0.013 |
@@ -664,7 +664,7 @@ The ratios and fairness values are averaged across the five individual trials, w
 
 ### Per-trial results
 
-| Algorithm | Trial | \($x_0$\) (Mbps) | \($x_1$\) (Mbps) | \($RTT_0$\) (ms) | \($RTT_1$\) (ms) | \($x_0$/$x_1$\) | \($RTT_1$/$RTT_0$\) | Jain |
+| Algorithm | Trial | \(x_0\) (Mbps) | \(x_1\) (Mbps) | \(RTT_0\) (ms) | \(RTT_1\) (ms) | \(x_0/x_1\) | \(RTT_1/RTT_0\) | Jain |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Reno | 1 | 38.85 | 13.77 | 30.48 | 89.86 | 2.82 | 2.95 | 0.790 |
 | Reno | 2 | 37.00 | 12.07 | 30.48 | 90.59 | 3.07 | 2.97 | 0.807 |
