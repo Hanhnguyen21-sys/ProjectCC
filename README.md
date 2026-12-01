@@ -570,3 +570,151 @@ Mean queueing delay: 5.79 ms, p95: 13.40 ms (predicted peak 79.92 ms)
 - **Startup overshoots less at `--buf 0.1`:** cwnd peaks at 196–200 instead of about 274, because the small buffer causes losses earlier in Startup.
 
 - **Noisy trials have lower U:** trial 4 of `--buf 4` (85.5%) and trial 5 of `--buf 1` (88.8%) had VM freezes of about 1.3–1.5 s, where iperf3 measured 0 Mbps for over a second. In trial 4 of `--buf 4`, that freeze also delayed one ProbeRTT dip (12.0 s apart instead of 10.2 s).
+
+## E3 — Two flows, same algorithm, different RTTs
+
+### Objective
+
+This experiment tests how different round-trip times affect the fairness of two TCP flows sharing the same bottleneck. Reno and CUBIC were tested separately.
+
+The expected behavior was:
+
+- Reno should favor the flow with the shorter RTT.
+- CUBIC should be less dependent on RTT and therefore share the bottleneck more fairly.
+
+### Setup
+
+The network used the following configuration:
+
+- Bottleneck capacity: 50 Mbps
+- `snd0` one-way delay: 10 ms
+- `snd1` one-way delay: 40 ms
+- Buffer size: 1 BDP
+- Algorithms: Reno and CUBIC
+- Trials: five trials per algorithm
+- `snd0` sent to `rcv0`
+- `snd1` sent to `rcv1`
+
+The propagation RTTs were approximately 20 ms for `snd0` and 80 ms for `snd1`. However, the measured RTTs were higher because both flows shared the bottleneck queue.
+
+### Running the experiment
+
+The network was started with:
+
+```bash
+sudo python3 dumbbell.py --bw 50 --delay 10ms --delay1 40ms --buf 1
+```
+
+For each trial, an `ss` sampler was started on both senders before starting the iperf3 flows. For example, Reno trial 1 used:
+
+```text
+mininet> snd0 timeout 65 sh -c 'while :; do date +%s.%N; ss -tin dst 10.0.0.101:5201; sleep 0.01; done' > data/e3/reno/e3_d40_reno_t1_snd0_ss.txt &
+mininet> snd1 timeout 65 sh -c 'while :; do date +%s.%N; ss -tin dst 10.0.0.102:5201; sleep 0.01; done' > data/e3/reno/e3_d40_reno_t1_snd1_ss.txt &
+
+mininet> snd1 iperf3 -c 10.0.0.102 -C reno -t 60 -i 0.5 -J --logfile data/e3/reno/e3_d40_reno_t1_snd1.json &
+mininet> snd0 iperf3 -c 10.0.0.101 -C reno -t 60 -i 0.5 -J --logfile data/e3/reno/e3_d40_reno_t1_snd0.json
+```
+
+The same procedure was repeated for trials 1–5. CUBIC trials used `-C cubic` and stored their files in `data/e3/cubic`.
+
+The analysis and plots were regenerated with:
+
+```bash
+python3 e3/analyze_e3.py
+```
+
+### Analysis method
+
+For each flow, steady-state throughput was calculated by averaging the iperf3 interval throughputs whose interval began at or after 5 seconds.
+
+The RTT was calculated from the measured `rtt` values of the data socket in the `ss` sampler logs. The data socket was identified as the connection with the largest `bytes_acked` value.
+
+The throughput ratio was calculated as:
+
+$$
+\frac{x_0}{x_1}
+$$
+
+where \($x_0$\) and \($x_1$\) are the throughputs of `snd0` and `snd1`.
+
+The RTT ratio was calculated as:
+
+$$
+\frac{RTT_1}{RTT_0}
+$$
+
+Jain's fairness index was calculated over a sliding 5-second window:
+
+$$
+J = \frac{(x_0+x_1)^2}{2(x_0^2+x_1^2)}
+$$
+
+A Jain index of 1 indicates perfectly equal sharing. For two flows, 0.5 is the lowest possible value.
+
+The reported Jain value for each trial is the mean of the sliding-window fairness values during steady state. The plots show the mean fairness over the five trials with a ±1 standard-deviation shaded region.
+
+### Five-trial summary
+
+| Algorithm | Throughput ratio \($x_0$/$x_1$\) | RTT ratio \($RTT_1$/$RTT_0$\) | Jain fairness |
+|---|---:|---:|---:|
+| Reno | 3.081 ± 0.538 | 2.964 ± 0.013 | 0.800 ± 0.038 |
+| CUBIC | 1.325 ± 0.273 | 2.742 ± 0.009 | 0.951 ± 0.013 |
+
+The ratios and fairness values are averaged across the five individual trials, with the standard deviation shown as the error measurement.
+
+### Per-trial results
+
+| Algorithm | Trial | \($x_0$\) (Mbps) | \($x_1$\) (Mbps) | \($RTT_0$\) (ms) | \($RTT_1$\) (ms) | \($x_0$/$x_1$\) | \($RTT_1$/$RTT_0$\) | Jain |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Reno | 1 | 38.85 | 13.77 | 30.48 | 89.86 | 2.82 | 2.95 | 0.790 |
+| Reno | 2 | 37.00 | 12.07 | 30.48 | 90.59 | 3.07 | 2.97 | 0.807 |
+| Reno | 3 | 34.48 | 14.33 | 30.78 | 90.94 | 2.41 | 2.95 | 0.857 |
+| Reno | 4 | 37.25 | 11.46 | 30.57 | 90.58 | 3.25 | 2.96 | 0.792 |
+| Reno | 5 | 38.58 | 9.99 | 30.38 | 90.56 | 3.86 | 2.98 | 0.753 |
+| CUBIC | 1 | 31.75 | 19.00 | 34.04 | 93.71 | 1.67 | 2.75 | 0.930 |
+| CUBIC | 2 | 24.19 | 26.73 | 34.52 | 94.56 | 0.90 | 2.74 | 0.964 |
+| CUBIC | 3 | 29.57 | 22.33 | 34.25 | 93.47 | 1.32 | 2.73 | 0.958 |
+| CUBIC | 4 | 29.77 | 21.95 | 33.89 | 93.09 | 1.36 | 2.75 | 0.956 |
+| CUBIC | 5 | 28.40 | 20.75 | 34.39 | 94.33 | 1.37 | 2.74 | 0.949 |
+
+### Plots
+
+The throughput-ratio and throughput-summary plots show error bars representing the standard deviation across the five trials. The Jain fairness plots show the mean fairness with a shaded ±1 standard-deviation region.
+
+<p><img src="plots/e3/e3_ratio_summary.png"
+alt="E3 throughput ratio versus RTT ratio" width="550"></p>
+
+<p><img src="plots/e3/e3_throughput_summary.png"
+alt="E3 throughput summary" width="550"></p>
+
+<p><img src="plots/e3/e3_jain_reno.png"
+alt="Reno Jain fairness over time" width="550"></p>
+
+<p><img src="plots/e3/e3_jain_cubic.png"
+alt="CUBIC Jain fairness over time" width="550"></p>
+
+### Discussion
+
+#### Reno
+
+Reno strongly favored the shorter-RTT `snd0` flow. Its average throughput ratio was 3.081, which was close to the measured RTT ratio of 2.964. This agrees with the expected RTT unfairness of Reno because Reno's congestion-window growth is dependent on the round-trip time.
+
+The Reno throughput ratio was greater than 1 in every trial, meaning that `snd0` always achieved higher throughput than `snd1`. The ratio ranged from 2.41 to 3.86. This produced a mean Jain fairness index of 0.800, indicating noticeable unfairness.
+
+The Reno result was close to the linear \(1/RTT\) model. The throughput ratio did not approach the much larger squared RTT ratio, which would have been approximately ($2.96^2 \approx 8.8$).
+
+#### CUBIC
+
+CUBIC was considerably less RTT-dependent than Reno. Although its measured RTT ratio was 2.742, its throughput ratio was only 1.325. This was much closer to equal sharing than Reno's ratio of 3.081.
+
+CUBIC also achieved a higher Jain fairness index of 0.951. This indicates that the two flows shared the bottleneck more evenly.
+
+CUBIC trial 2 slightly favored the longer-RTT flow, with an \($x_0$/$x_1$\) ratio of 0.90. This trial-level variation contributed to CUBIC's throughput-ratio standard deviation, but the overall five-trial result still showed substantially better fairness than Reno.
+
+#### Queueing delay and deviations
+
+The measured RTTs were higher than the propagation RTTs because both flows shared the bottleneck queue. The queueing delay was included in the `ss` RTT measurements for both flows.
+
+The measured RTTs were approximately 30–31 ms for Reno's `snd0` flow and 90–91 ms for its `snd1` flow. For CUBIC, they were approximately 34 ms and 93–95 ms. The additional delay was caused by packets waiting in the shared bottleneck queue.
+
+Differences between individual trials may have been caused by packet bursts, queue-drop timing, and VM scheduling variation. Nevertheless, the overall results consistently showed that Reno was more sensitive to RTT differences, while CUBIC shared the bottleneck more fairly.
