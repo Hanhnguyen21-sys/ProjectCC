@@ -115,9 +115,9 @@ Mean ± SD: 46.37 ± 0.71 Mbps
 Link utilization is calculated as:
 
 $$
-U = \frac{\bar{x}}{C} \times 100\%
-  = \frac{46.37}{50} \times 100\%
-  = \boxed{92.74\%}
+U = \frac{\bar{x}}{C} \times 100\\%
+  = \frac{46.37}{50} \times 100\\%
+  = \boxed{92.74\\%}
 $$
 
 Here, $\bar{x}$ is the mean steady-state throughput and $C$ is the bottleneck capacity, both in Mbps.
@@ -179,9 +179,9 @@ Mean ± SD: 45.78 ± 2.29 Mbps
 Link utilization is calculated as:
 
 $$
-U = \frac{\bar{x}}{C} \times 100\%
-  = \frac{45.78}{50} \times 100\%
-  = \boxed{91.56\%}
+U = \frac{\bar{x}}{C} \times 100\\%
+  = \frac{45.78}{50} \times 100\\%
+  = \boxed{91.56\\%}
 $$
 
 ### 3. Trends and Deviations
@@ -237,9 +237,9 @@ Mean ± SD: 45.45 ± 1.12 Mbps
 Link utilization is calculated as:
 
 $$
-U = \frac{\bar{x}}{C} \times 100\%
-  = \frac{45.45}{50} \times 100\%
-  = \boxed{90.90\%}
+U = \frac{\bar{x}}{C} \times 100\\%
+  = \frac{45.45}{50} \times 100\\%
+  = \boxed{90.90\\%}
 $$
 
 BBR achieved **45.45 ± 1.12 Mbps** across five trials, **90.90%** of the 50 Mbps bottleneck. That is a little lower than Reno (46.37 Mbps) and CUBIC (46.26 Mbps). The reasons are explained in the Deviations below.
