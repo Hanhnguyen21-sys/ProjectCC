@@ -571,7 +571,7 @@ Mean queueing delay: 5.79 ms, p95: 13.40 ms (predicted peak 79.92 ms)
 
 - **Noisy trials have lower U:** trial 4 of `--buf 4` (85.5%) and trial 5 of `--buf 1` (88.8%) had VM freezes of about 1.3–1.5 s, where iperf3 measured 0 Mbps for over a second. In trial 4 of `--buf 4`, that freeze also delayed one ProbeRTT dip (12.0 s apart instead of 10.2 s).
 
-## E3 — Two flows, same algorithm, different RTTs
+## E3 — Two Flows, Same Algorithm, Different RTTs
 
 ### Objective
 
@@ -597,7 +597,7 @@ The network used the following configuration:
 
 The propagation RTTs were approximately 20 ms for `snd0` and 80 ms for `snd1`. However, the measured RTTs were higher because both flows shared the bottleneck queue.
 
-### Running the experiment
+### Running the Experiment
 
 The network was started with:
 
@@ -610,7 +610,6 @@ For each trial, an `ss` sampler was started on both senders before starting the 
 ```text
 mininet> snd0 timeout 65 sh -c 'while :; do date +%s.%N; ss -tin dst 10.0.0.101:5201; sleep 0.01; done' > data/e3/reno/e3_d40_reno_t1_snd0_ss.txt &
 mininet> snd1 timeout 65 sh -c 'while :; do date +%s.%N; ss -tin dst 10.0.0.102:5201; sleep 0.01; done' > data/e3/reno/e3_d40_reno_t1_snd1_ss.txt &
-
 mininet> snd1 iperf3 -c 10.0.0.102 -C reno -t 60 -i 0.5 -J --logfile data/e3/reno/e3_d40_reno_t1_snd1.json &
 mininet> snd0 iperf3 -c 10.0.0.101 -C reno -t 60 -i 0.5 -J --logfile data/e3/reno/e3_d40_reno_t1_snd0.json
 ```
@@ -623,7 +622,7 @@ The analysis and plots were regenerated with:
 python3 e3/analyze_e3.py
 ```
 
-### Analysis method
+### Analysis Method
 
 For each flow, steady-state throughput was calculated by averaging the iperf3 interval throughputs whose interval began at or after 5 seconds.
 
@@ -653,7 +652,7 @@ A Jain index of 1 indicates perfectly equal sharing. For two flows, 0.5 is the l
 
 The reported Jain value for each trial is the mean of the sliding-window fairness values during steady state. The plots show the mean fairness over the five trials with a ±1 standard-deviation shaded region.
 
-### Five-trial summary
+### Five-Trial Summary
 
 | Algorithm | Throughput ratio \(x_0/x_1\) | RTT ratio \(RTT_1/RTT_0\) | Jain fairness |
 |---|---:|---:|---:|
@@ -662,7 +661,7 @@ The reported Jain value for each trial is the mean of the sliding-window fairnes
 
 The ratios and fairness values are averaged across the five individual trials, with the standard deviation shown as the error measurement.
 
-### Per-trial results
+### Per-Trial Results
 
 | Algorithm | Trial | \(x_0\) (Mbps) | \(x_1\) (Mbps) | \(RTT_0\) (ms) | \(RTT_1\) (ms) | \(x_0/x_1\) | \(RTT_1/RTT_0\) | Jain |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -711,10 +710,182 @@ CUBIC also achieved a higher Jain fairness index of 0.951. This indicates that t
 
 CUBIC trial 2 slightly favored the longer-RTT flow, with an \($x_0$/$x_1$\) ratio of 0.90. This trial-level variation contributed to CUBIC's throughput-ratio standard deviation, but the overall five-trial result still showed substantially better fairness than Reno.
 
-#### Queueing delay and deviations
+#### Queueing Delay and Deviations
 
 The measured RTTs were higher than the propagation RTTs because both flows shared the bottleneck queue. The queueing delay was included in the `ss` RTT measurements for both flows.
 
 The measured RTTs were approximately 30–31 ms for Reno's `snd0` flow and 90–91 ms for its `snd1` flow. For CUBIC, they were approximately 34 ms and 93–95 ms. The additional delay was caused by packets waiting in the shared bottleneck queue.
 
 Differences between individual trials may have been caused by packet bursts, queue-drop timing, and VM scheduling variation. Nevertheless, the overall results consistently showed that Reno was more sensitive to RTT differences, while CUBIC shared the bottleneck more fairly.
+
+## E4 — BBR versus CUBIC
+
+### Objective
+
+This experiment compares a BBR flow against a CUBIC flow while both flows share the same bottleneck and have the same RTT. The buffer size was varied to determine how it affects throughput sharing and fairness.
+
+The expected behavior was:
+
+- BBR should dominate with shallow buffers.
+- CUBIC may gain an advantage with deeper buffers.
+- Larger buffers should generally improve fairness but may increase queueing delay.
+
+### Setup
+
+The network used the following configuration:
+
+- Bottleneck capacity: 50 Mbps
+- One-way delay for both senders: 10 ms
+- Approximate propagation RTT: 20 ms
+- Algorithms:
+  - `snd0`: BBR
+  - `snd1`: CUBIC
+- Buffer sizes: 0.1, 1, and 4 BDP
+- Trials: five trials per buffer size
+
+The network was restarted whenever the buffer size changed.
+
+### Running the Experiment
+
+For example, the network for the 0.1-BDP configuration was started with:
+
+```bash
+sudo python3 dumbbell.py --bw 50 --delay 10ms --buf 0.1
+```
+
+A representative trial used two `ss` samplers and two simultaneous iperf3 flows:
+
+```text
+mininet> snd0 timeout 65 sh -c 'while :; do date +%s.%N; ss -tin dst 10.0.0.101:5201; sleep 0.01; done' > data/e4/b0.1/e4_b0.1_bbr_cubic_t1_snd0_ss.txt &
+mininet> snd1 timeout 65 sh -c 'while :; do date +%s.%N; ss -tin dst 10.0.0.102:5201; sleep 0.01; done' > data/e4/b0.1/e4_b0.1_bbr_cubic_t1_snd1_ss.txt &
+mininet> snd0 iperf3 -c 10.0.0.101 -C bbr -t 60 -i 0.5 -J --logfile data/e4/b0.1/e4_b0.1_bbr_cubic_t1_snd0.json &
+mininet> snd1 iperf3 -c 10.0.0.102 -C cubic -t 60 -i 0.5 -J --logfile data/e4/b0.1/e4_b0.1_bbr_cubic_t1_snd1.json
+```
+
+The procedure was repeated for trials 1–5 for each buffer size. The corresponding buffer directories were:
+
+```text
+data/e4/b0.1
+data/e4/b1
+data/e4/b4
+```
+
+The analysis and plots were regenerated with:
+
+```bash
+python3 e4/analyze_e4.py
+```
+
+### Analysis Method
+
+For each flow, steady-state throughput was calculated by averaging the iperf3 interval throughputs whose interval began at or after 5 seconds.
+
+Because `snd0` used BBR and `snd1` used CUBIC:
+
+$$
+x_0 = \text{BBR throughput}
+$$
+
+$$
+x_1 = \text{CUBIC throughput}
+$$
+
+The throughput share of each flow was calculated as:
+
+$$
+share_0 = \frac{x_0}{x_0+x_1}
+$$
+
+$$
+share_1 = \frac{x_1}{x_0+x_1}
+$$
+
+Jain's fairness index was calculated as:
+
+$$
+J = \frac{(x_0+x_1)^2}{2(x_0^2+x_1^2)}
+$$
+
+A Jain index of 1 indicates perfectly equal sharing. For two flows, 0.5 is the lowest possible value.
+
+The Jain values in the summary table were calculated from each trial's steady-state average throughputs. The fairness-over-time plot uses a sliding 5-second window.
+
+### Five-trial summary
+
+| Buffer size | BBR throughput (Mbps) | CUBIC throughput (Mbps) | BBR share | CUBIC share | Jain fairness |
+|---|---:|---:|---:|---:|---:|
+| 0.1 BDP | 45.012 ± 0.045 | 3.275 ± 0.473 | 0.932 ± 0.009 | 0.068 ± 0.009 | 0.572 ± 0.010 |
+| 1 BDP | 41.573 ± 0.064 | 7.565 ± 0.661 | 0.846 ± 0.011 | 0.154 ± 0.011 | 0.676 ± 0.014 |
+| 4 BDP | 19.374 ± 0.625 | 29.501 ± 0.551 | 0.396 ± 0.012 | 0.604 ± 0.012 | 0.958 ± 0.009 |
+
+The throughput-share and throughput-summary plots include error bars representing the standard deviation across the five trials. The Jain fairness plots show the mean fairness with a shaded ±1-standard-deviation region.
+
+<p align="center">
+  <img src="plots/e4/e4_throughput_share.png"
+  alt="E4 BBR and CUBIC throughput shares" width="700">
+</p>
+
+<p align="center">
+  <img src="plots/e4/e4_throughput_summary.png"
+  alt="E4 BBR and CUBIC throughput summary" width="700">
+</p>
+
+<p align="center">
+  <img src="plots/e4/e4_jain_summary.png"
+  alt="E4 Jain fairness summary" width="700">
+</p>
+
+<p align="center">
+  <img src="plots/e4/e4_jain_over_time.png"
+  alt="E4 Jain fairness over time" width="700">
+</p>
+
+### Per-trial results
+
+| Buffer | Trial | BBR (Mbps) | CUBIC (Mbps) | BBR share | CUBIC share | Jain |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.1 BDP | 1 | 45.03 | 3.16 | 0.934 | 0.066 | 0.570 |
+| 0.1 BDP | 2 | 45.05 | 3.51 | 0.928 | 0.072 | 0.577 |
+| 0.1 BDP | 3 | 45.03 | 2.76 | 0.942 | 0.058 | 0.561 |
+| 0.1 BDP | 4 | 45.01 | 2.97 | 0.938 | 0.062 | 0.566 |
+| 0.1 BDP | 5 | 44.94 | 3.97 | 0.919 | 0.081 | 0.588 |
+| 1 BDP | 1 | 41.66 | 7.17 | 0.853 | 0.147 | 0.667 |
+| 1 BDP | 2 | 41.50 | 8.27 | 0.834 | 0.166 | 0.692 |
+| 1 BDP | 3 | 41.56 | 7.40 | 0.849 | 0.151 | 0.673 |
+| 1 BDP | 4 | 41.62 | 8.22 | 0.835 | 0.165 | 0.690 |
+| 1 BDP | 5 | 41.52 | 6.77 | 0.860 | 0.140 | 0.659 |
+| 4 BDP | 1 | 18.66 | 29.70 | 0.386 | 0.614 | 0.950 |
+| 4 BDP | 2 | 20.13 | 28.62 | 0.413 | 0.587 | 0.971 |
+| 4 BDP | 3 | 18.91 | 30.08 | 0.386 | 0.614 | 0.951 |
+| 4 BDP | 4 | 19.88 | 29.40 | 0.403 | 0.597 | 0.964 |
+| 4 BDP | 5 | 19.27 | 29.70 | 0.394 | 0.606 | 0.957 |
+
+### Discussion
+
+#### Shallow buffer: 0.1 BDP
+
+With the shallowest buffer, BBR achieved 93.2% of the total throughput while CUBIC received only 6.8%. The Jain fairness index was 0.572, which is close to the minimum possible value of 0.5 for two flows.
+
+The small queue could not absorb the bursts created during CUBIC's congestion-window growth. Packet losses caused CUBIC to reduce its congestion window repeatedly. BBR maintained a much higher sending rate because it estimates the bottleneck bandwidth and does not reduce its rate in the same loss-based manner as CUBIC.
+
+#### Medium buffer: 1 BDP
+
+With a buffer of 1 BDP, BBR still dominated, receiving 84.6% of the throughput. CUBIC's share increased to 15.4%, and Jain's fairness index increased to 0.676.
+
+The larger queue allowed CUBIC to maintain a larger congestion window for longer periods, but BBR still obtained most of the bottleneck capacity.
+
+#### Deep buffer: 4 BDP
+
+With the deepest buffer, CUBIC became the dominant flow. CUBIC received 60.4% of the throughput, while BBR received 39.6%. Jain's fairness index increased to 0.958, showing that the two flows shared the bottleneck much more evenly.
+
+The deep buffer gave CUBIC enough space to grow and maintain a large congestion window without immediately overflowing the queue. This allowed CUBIC to compete successfully with BBR. The result supports the prediction that CUBIC can outperform BBR when the bottleneck buffer is sufficiently deep.
+
+### Overall conclusion
+
+The results support the expected behavior of BBR and CUBIC:
+
+- BBR dominated with shallow buffers.
+- Increasing the buffer allowed CUBIC to obtain a larger throughput share.
+- CUBIC became dominant with the 4-BDP buffer.
+- Fairness improved as the buffer increased, with Jain's index increasing from 0.572 to 0.958.
+- The total throughput remained close to the 50 Mbps bottleneck capacity in all configurations, so the buffer primarily changed how the bandwidth was divided between BBR and CUBIC.
