@@ -949,7 +949,7 @@ The E5 trials can be run from the project root with:
 sudo ./e5/run_e5
 ```
 
-The script runs five trials for Reno, CUBIC, and BBR at each random-loss rate. It stores the JSON throughput results and `ss` sampler logs under `data/e5/`. Completed trials are skipped, so the script can be safely rerun if interrupted.
+The script runs five trials for Reno, CUBIC, and BBR at each random-loss rate. It stores the JSON throughput results and `ss` sampler logs under `data/e5/`. Completed trials are skipped, so the script can be rerun if interrupted.
 
 
 ### 2. Throughput Results
@@ -1012,3 +1012,190 @@ The error bars show the standard deviation across the five trials.
 ### 5. Conclusion
 
 The experiment confirms the expected difference between loss-based and model-based congestion control. Reno and CUBIC interpret random packet loss as a congestion signal and sharply reduce their sending rates. Their throughput approximately follows the Mathis relationship as loss increases. BBR maintains nearly full bottleneck throughput because it does not rely on packet loss as its primary congestion signal. Therefore, BBR is substantially more robust to random, non-congestion packet loss in this experiment.
+
+## E6 — Same-RTT Flow Fairness
+
+This experiment tests whether two flows using the same congestion-control algorithm and the same RTT share the bottleneck fairly.
+
+Unlike E3, where the flows have different RTTs, both flows in E6 use the same one-way delay. Reno, CUBIC, and BBR are tested separately.
+
+### Hypothesis
+
+Two flows using the same congestion-control algorithm and identical RTTs should converge toward equal throughput. Each flow should receive approximately half of the available bottleneck bandwidth, resulting in a Jain fairness index close to 1.
+
+### 1. Running the Experiment
+
+The E6 batch runner executes five trials for each algorithm:
+
+```text
+Reno:  5 trials
+CUBIC: 5 trials
+BBR:   5 trials
+```
+
+The network uses:
+
+```text
+Bottleneck capacity: 50 Mbps
+One-way sender delay: 10 ms
+Minimum RTT: approximately 20 ms
+Buffer: 1 BDP
+```
+
+Run the complete experiment from the project root:
+
+```bash
+sudo ./e6/run_e6
+```
+
+The runner skips trials that already results, so it can rerun after an interruption.
+
+The raw data is stored as:
+
+```text
+data/e6/<algorithm>/t<trial>_snd0.json
+data/e6/<algorithm>/t<trial>_snd0_ss.txt
+data/e6/<algorithm>/t<trial>_snd1.json
+data/e6/<algorithm>/t<trial>_snd1_ss.txt
+```
+
+For example:
+
+```text
+data/e6/reno/t1_snd0.json
+data/e6/reno/t1_snd1.json
+```
+
+### 2. Regenerating the Analysis
+
+After all trials have been completed, run:
+
+```bash
+python3 e6/analyze_e6.py | tee data/e6/e6_analysis.txt
+```
+
+The analysis script reads the two iperf3 JSON files for each trial and calculates:
+
+- Mean throughput for each sender
+- Throughput share for each sender
+- Jain's fairness index
+- Sliding five-second Jain fairness over time
+
+The numerical summary is saved to:
+
+```text
+data/e6/e6_summary.csv
+```
+
+The script produces:
+
+```text
+plots/e6/e6_reno_throughput.png
+plots/e6/e6_reno_jain.png
+plots/e6/e6_cubic_throughput.png
+plots/e6/e6_cubic_jain.png
+plots/e6/e6_bbr_throughput.png
+plots/e6/e6_bbr_jain.png
+```
+
+The throughput plots show the mean throughput over the five trials. The shaded regions show trial-to-trial variation.
+
+The Jain plots show fairness using a sliding five-second window. The dashed horizontal line at 1.0 represents perfect fairness.
+
+### 3. Jain's Fairness Index
+
+For two flows, Jain's fairness index is:
+
+$$
+J = \frac{(x_0+x_1)^2}{2(x_0^2+x_1^2)}
+$$
+
+where $x_0$ and $x_1$ are the throughputs of the two flows.
+
+The index has the following interpretation:
+
+```text
+J = 1.0  → perfectly equal sharing
+J ≈ 1.0  → highly fair sharing (squiggly equals)
+J = 0.5  → one flow receives nearly all bandwidth
+```
+
+### 4. Results
+
+The average results across five trials were:
+
+| Algorithm | snd0 throughput | snd1 throughput | snd0 share | snd1 share | Jain index |
+| --------- | --------------- | --------------- | ---------- | ---------- | ---------- |
+| Reno      | 22.65 ± 0.46 Mbps | 22.56 ± 0.83 Mbps | 0.501 | 0.499 | 0.999 |
+| CUBIC     | 21.69 ± 1.90 Mbps | 23.90 ± 2.06 Mbps | 0.476 | 0.524 | 0.992 |
+| BBR       | 22.07 ± 0.58 Mbps | 22.93 ± 0.37 Mbps | 0.490 | 0.510 | 0.999 |
+
+### 5. Throughput Results
+
+#### Reno
+
+![Reno equal-RTT throughput](plots/e6/e6_reno_throughput.png)
+
+The two Reno flows fluctuate around approximately 20–25 Mbps each. Their throughput lines overlap substantially, and neither sender consistently dominates the other.
+
+The average throughputs are almost identical: 22.65 Mbps for `snd0` and 22.56 Mbps for `snd1`.
+
+#### CUBIC
+
+![CUBIC equal-RTT throughput](plots/e6/e6_cubic_throughput.png)
+
+CUBIC shows greater variation between the two flows. `snd1` receives slightly more bandwidth on average than `snd0`, with throughputs of 23.90 Mbps and 21.69 Mbps respectively.
+
+However, the difference is not large enough to represent severe unfairness.
+
+#### BBR
+
+![BBR equal-RTT throughput](plots/e6/e6_bbr_throughput.png)
+
+The BBR flows fluctuate considerably over time, but their average throughputs remain close: 22.07 Mbps for `snd0` and 22.93 Mbps for `snd1`.
+
+Neither flow consistently dominates. The variation is consistent with BBR's pacing and probing behavior, as well as scheduling variation in the virtual machine.
+
+### 6. Jain Fairness Results
+
+#### Reno
+
+![Reno Jain fairness](plots/e6/e6_reno_jain.png)
+
+Reno remains very close to the perfect-fairness line throughout the experiment. Its temporary dips are small and recover quickly. The overall Jain index of 0.999 indicates almost perfectly equal sharing.
+
+#### CUBIC
+
+![CUBIC Jain fairness](plots/e6/e6_cubic_jain.png)
+
+CUBIC has deeper and longer temporary fairness dips than Reno. Some trials fall below 0.9 during portions of the experiment, particularly around 20–30 seconds.
+
+Despite these short-term differences, the overall Jain index is still 0.992, indicating very high fairness across the complete trials.
+
+#### BBR
+
+![BBR Jain fairness](plots/e6/e6_bbr_jain.png)
+
+BBR also achieves an overall Jain index of 0.999. However, the sliding fairness graph contains some temporary dips caused by short-term changes in the two flows' bandwidth shares.
+
+Therefore, BBR is highly fair over the full experiment even though its short-term allocation can fluctuate during probing.
+
+### 7. Trends and Deviations
+
+1. **Equal-RTT flows share bandwidth fairly.** All three algorithms produced throughput shares close to 50% for both senders.
+
+2. **Reno achieved the most consistent equal sharing.** Its two flows had nearly identical average throughput and a Jain index of 0.999.
+
+3. **CUBIC showed a small persistent bias.** `snd1` received approximately 52.4% of the total throughput while `snd0` received 47.6%. This explains its slightly lower Jain index of 0.992.
+
+4. **BBR was fair overall but fluctuated in the short term.** Its average shares were 49.0% and 51.0%, but its Jain graph showed temporary dips during periods when its pacing behavior changed.
+
+5. **The instantaneous throughput is noisy.** The throughput plots fluctuate substantially even though the long-term averages are close. These variations can result from congestion-window adjustments, packet timing, queue behavior, and VM scheduling.
+
+6. **The overall Jain index and sliding Jain index measure different behavior.** The summary Jain index is calculated from the average throughput over the full steady-state period. The Jain plots use a sliding five-second window, so they reveal temporary unfairness that may disappear in the full-trial average.
+
+### 8. Conclusion
+
+The results of the experiment supports our hypothesis that equal-RTT flows using the same congestion-control algorithm share the bottleneck approximately equally.
+
+Reno and BBR both achieved an overall Jain fairness index of 0.999. CUBIC achieved 0.992, showing a small but still minor imbalance. Therefore, the experiment shows that removing RTT differences substantially improves fairness and that all three algorithms can provide highly fair sharing when competing flows have the same RTT.

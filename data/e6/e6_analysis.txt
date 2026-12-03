@@ -1,0 +1,5 @@
+algorithm  snd0 Mbps  snd1 Mbps  snd0 share  snd1 share  Jain
+reno         22.65 +/- 0.46    22.56 +/- 0.83      0.501      0.499 0.999
+cubic        21.69 +/- 1.90    23.90 +/- 2.06      0.476      0.524 0.992
+bbr          22.07 +/- 0.58    22.93 +/- 0.37      0.490      0.510 0.999
+Saved /home/ubuntu/ProjectCC/data/e6/e6_summary.csv

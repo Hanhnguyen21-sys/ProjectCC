@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""E6 batch runner: fairness between equal-RTT TCP flows.
+
+Experiment:
+  Two flows share a 50 Mbps bottleneck. Both have the same 20 ms minimum RTT
+  and use the same congestion-control algorithm. Reno, CUBIC, and BBR are
+  tested separately, with five trials per algorithm.
+
+Data layout:
+  data/e6/<algorithm>/t<trial>_snd0.json
+  data/e6/<algorithm>/t<trial>_snd0_ss.txt
+  data/e6/<algorithm>/t<trial>_snd1.json
+  data/e6/<algorithm>/t<trial>_snd1_ss.txt
+
+Existing valid trials are skipped, so this script can be rerun after an
+interruption. Run from the project root:
+
+  sudo ./e6/run_e6
+"""
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from mininet.link import TCLink
+from mininet.log import setLogLevel
+from mininet.net import Mininet
+from mininet.node import OVSBridge
+
+from dumbbell import Dumbbell, MTU
+
+
+BANDWIDTH_MBPS = 50
+DELAY = "10ms"
+BUFFER_BDP = 1
+TRIALS = range(1, 6)
+ALGORITHMS = ("reno", "cubic", "bbr")
+
+
+def complete(path):
+    """Check that a JSON result contains completed iperf3 intervals."""
+    if not path.is_file() or path.stat().st_size == 0:
+        return False
+    try:
+        result = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return False
+    return bool(result.get("intervals")) and not result.get("error")
+
+
+def configure_network(net):
+    """Apply the same offload and TCP-cache settings as the project setup."""
+    for node in net.hosts + net.switches:
+        for interface in node.intfNames():
+            if interface != "lo":
+                node.cmd(f"ethtool -K {interface} tso off gso off gro off")
+    for host in net.hosts:
+        host.cmd("sysctl -w net.ipv4.tcp_no_metrics_save=1")
+        if host.name.startswith("rcv"):
+            host.cmd("iperf3 -s -D")
+
+
+def run_flow(sender, receiver_ip, algorithm, json_path, ss_path):
+    """Start one sender's sampler and iperf3 flow."""
+    sampler = (
+        "timeout 65 sh -c 'while :; do date +%s.%N; "
+        f"ss -tin dst {receiver_ip}:5201; sleep 0.01; done' "
+        f"> {ss_path} &"
+    )
+    flow = (
+        f"iperf3 -c {receiver_ip} -C {algorithm} -t 60 -i 0.5 "
+        f"-J --logfile {json_path}"
+    )
+    sender.cmd(sampler)
+    return sender.cmd(flow)
+
+
+def main():
+    if os.geteuid() != 0:
+        raise SystemExit("Run this script with: sudo ./e6/run_e6")
+
+    root = PROJECT_ROOT / "data" / "e6"
+    root.mkdir(parents=True, exist_ok=True)
+    bdp = BANDWIDTH_MBPS * 1_000_000 * 0.020 / (MTU * 8)
+    queue = max(1, int(BUFFER_BDP * bdp))
+
+    for algorithm in ALGORITHMS:
+        missing = []
+        folder = root / algorithm
+        folder.mkdir(parents=True, exist_ok=True)
+        for trial in TRIALS:
+            paths = []
+            for sender_name, receiver_ip in (("snd0", "10.0.0.101"),
+                                             ("snd1", "10.0.0.102")):
+                json_path = folder / f"t{trial}_{sender_name}.json"
+                ss_path = folder / f"t{trial}_{sender_name}_ss.txt"
+                paths.append((sender_name, receiver_ip, json_path, ss_path))
+            if all(complete(p[2]) and p[3].is_file() and p[3].stat().st_size > 1000
+                   for p in paths):
+                print(f"Skipping existing {algorithm} trial={trial}", flush=True)
+            else:
+                missing.append((trial, paths))
+
+        if not missing:
+            continue
+
+        print(f"Starting E6 algorithm={algorithm}", flush=True)
+        net = None
+        try:
+            topology = Dumbbell(bw=BANDWIDTH_MBPS, delay=DELAY, q=queue)
+            net = Mininet(topo=topology, link=TCLink,
+                          switch=OVSBridge, controller=None)
+            net.start()
+            configure_network(net)
+            snd0, snd1 = net.get("snd0", "snd1")
+
+            for trial, paths in missing:
+                print(f"  Running {algorithm} trial={trial}", flush=True)
+                # Start both samplers before either flow, then start both flows
+                # at nearly the same time. snd1 is backgrounded by Mininet's
+                # shell so snd0 can start immediately afterward.
+                snd0_name, snd0_ip, snd0_json, snd0_ss = paths[0]
+                snd1_name, snd1_ip, snd1_json, snd1_ss = paths[1]
+                snd0.cmd(
+                    "timeout 65 sh -c 'while :; do date +%s.%N; "
+                    f"ss -tin dst {snd0_ip}:5201; sleep 0.01; done' "
+                    f"> {snd0_ss} &"
+                )
+                snd1.cmd(
+                    "timeout 65 sh -c 'while :; do date +%s.%N; "
+                    f"ss -tin dst {snd1_ip}:5201; sleep 0.01; done' "
+                    f"> {snd1_ss} &"
+                )
+                snd1.cmd(
+                    f"iperf3 -c {snd1_ip} -C {algorithm} -t 60 -i 0.5 "
+                    f"-J --logfile {snd1_json} &"
+                )
+                snd0.cmd(
+                    f"iperf3 -c {snd0_ip} -C {algorithm} -t 60 -i 0.5 "
+                    f"-J --logfile {snd0_json}"
+                )
+                time.sleep(6)
+        finally:
+            if net is not None:
+                net.stop()
+
+    print("E6 batch run complete.", flush=True)
+
+
+if __name__ == "__main__":
+    setLogLevel("info")
+    main()
