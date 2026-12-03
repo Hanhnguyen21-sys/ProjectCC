@@ -889,3 +889,126 @@ The results support the expected behavior of BBR and CUBIC:
 - CUBIC became dominant with the 4-BDP buffer.
 - Fairness improved as the buffer increased, with Jain's index increasing from 0.572 to 0.958.
 - The total throughput remained close to the 50 Mbps bottleneck capacity in all configurations, so the buffer primarily changed how the bandwidth was divided between BBR and CUBIC.
+
+## E5 — Random (non-congestion) loss
+
+This experiment tests how Reno, CUBIC, and BBR respond to random packet loss that isn't caused by congestion.
+
+The bottleneck capacity is C = 50 Mbps, the minimum RTT is approximately 20 ms, and the buffer is set to 1 BDP. The random loss rates are:
+
+```text
+0.01%, 0.1%, 0.5%, 1%, and 2%
+```
+
+The `--loss` value is specified as a percentage. Therefore:
+
+```text
+--loss 0.01 → p = 0.0001
+--loss 0.1  → p = 0.001
+--loss 0.5  → p = 0.005
+--loss 1    → p = 0.01
+--loss 2    → p = 0.02
+```
+
+For every loss rate and algorithm, five trials were completed. The data is stored using the following layout:
+
+```text
+data/e5/<algorithm>/l<loss>/t<trial>.json
+data/e5/<algorithm>/l<loss>/t<trial>_ss.txt
+```
+
+### 1. Regenerating the Analysis
+
+The E5 results and plot can be regenerated with:
+
+```bash
+python3 e5/analyze_e5.py | tee data/e5/e5_summary.txt
+```
+
+The script calculates:
+
+- Steady-state throughput using intervals starting at or after 5 seconds.
+- Mean and sample standard deviation across the five trials.
+- Average RTT from the `ss` samples.
+- Average MSS from the `ss` samples.
+- Mathis-model throughput prediction.
+
+The Mathis model is:
+
+$$
+x \approx \frac{MSS}{RTT}\sqrt{\frac{3}{2p}}
+$$
+
+The prediction is converted to Mbps and capped at the 50 Mbps bottleneck capacity.
+
+#### Running the Experiments
+
+The E5 trials can be run from the project root with:
+
+```bash
+sudo ./e5/run_e5
+```
+
+The script runs five trials for Reno, CUBIC, and BBR at each random-loss rate. It stores the JSON throughput results and `ss` sampler logs under `data/e5/`. Completed trials are skipped, so the script can be safely rerun if interrupted.
+
+
+### 2. Throughput Results
+
+The results were:
+
+| Loss rate | Algorithm | Throughput (Mbps) | RTT (ms) | MSS (bytes) | Mathis prediction (Mbps) |
+| --------- | --------- | ----------------- | -------- | ----------- | ------------------------ |
+| 0.01%     | BBR       | 46.26 ± 0.89      | 27.33    | 1448        | 47.66                    |
+| 0.01%     | CUBIC     | 44.20 ± 0.76      | 25.26    | 1448        | 50.00                    |
+| 0.01%     | Reno      | 42.10 ± 0.99      | 25.48    | 1448        | 50.00                    |
+| 0.1%      | BBR       | 46.93 ± 0.07      | 24.01    | 1448        | 18.69                    |
+| 0.1%      | CUBIC     | 22.32 ± 1.07      | 20.60    | 1448        | 21.78                    |
+| 0.1%      | Reno      | 22.99 ± 1.26      | 20.65    | 1448        | 21.72                    |
+| 0.5%      | BBR       | 45.05 ± 0.29      | 28.04    | 1448        | 7.16                     |
+| 0.5%      | CUBIC     | 8.63 ± 0.44       | 21.24    | 1448        | 9.45                     |
+| 0.5%      | Reno      | 9.73 ± 0.57       | 20.99    | 1448        | 9.56                     |
+| 1%        | BBR       | 45.44 ± 0.22      | 25.41    | 1448        | 5.58                     |
+| 1%        | CUBIC     | 5.63 ± 0.24       | 22.00    | 1448        | 6.45                     |
+| 1%        | Reno      | 6.52 ± 0.22       | 21.80    | 1448        | 6.51                     |
+| 2%        | BBR       | 45.11 ± 0.35      | 23.72    | 1448        | 4.23                     |
+| 2%        | CUBIC     | 3.84 ± 0.20       | 22.64    | 1448        | 4.43                     |
+| 2%        | Reno      | 4.45 ± 0.11       | 22.25    | 1447        | 4.51                     |
+
+### 3. Plot
+
+![Throughput under random packet loss](plots/e5/e5_throughput_vs_loss.png)
+
+The x-axis is the random loss probability $p$ and the y-axis is steady-state throughput. Both axes use logarithmic scales because the experiment covers multiple orders of magnitude in loss probability and throughput.
+
+The error bars show the standard deviation across the five trials.
+
+### 4. Trends and Deviations
+
+#### Trends
+
+1. **BBR maintains nearly constant throughput.** BBR remains close to 45–47 Mbps across all loss rates. Its throughput changes very little even as the loss probability increases from 0.0001 to 0.02.
+
+2. **Reno and CUBIC degrade sharply as loss increases.** At 0.01% loss, Reno and CUBIC achieve approximately 42–44 Mbps. At 2% loss, Reno falls to 4.45 Mbps and CUBIC falls to 3.84 Mbps.
+
+3. **Reno follows the Mathis model at higher loss rates.** At 0.5%, 1%, and 2% loss, Reno's measured throughput is close to the Mathis prediction:
+   - 0.5%: 9.73 Mbps measured versus 9.56 Mbps predicted
+   - 1%: 6.52 Mbps measured versus 6.51 Mbps predicted
+   - 2%: 4.45 Mbps measured versus 4.51 Mbps predicted
+
+4. **CUBIC follows the same general loss-dependent trend.** CUBIC is close to the Mathis prediction, although it is somewhat lower than the prediction at the higher loss rates.
+
+5. **BBR is much more robust to random loss.** At 2% loss, BBR achieves approximately 45.11 Mbps, while Reno achieves 4.45 Mbps and CUBIC achieves 3.84 Mbps. BBR therefore achieves roughly ten times the throughput of the loss-based algorithms in this condition.
+
+#### Deviations
+
+- **The Mathis prediction is capped at 50 Mbps at 0.01% loss.** Without the capacity cap, the model predicts more throughput than the physical bottleneck can provide. Therefore, the 50 Mbps prediction represents the link-capacity limit rather than the uncapped Mathis value.
+
+- **Measured throughput is below the 50 Mbps bottleneck even at very low loss.** This is expected because iperf3 measures application throughput, which is lower than link capacity due to TCP/IP headers, Ethernet overhead, congestion-control behavior, and occasional retransmissions.
+
+- **BBR does not follow the Mathis curve.** Mathis models loss-based congestion control, especially Reno. BBR primarily estimates bottleneck bandwidth and propagation delay, so random packet loss does not cause the same repeated multiplicative reductions.
+
+- **CUBIC is slightly worse than Reno at higher loss rates.** At 2% loss, CUBIC achieves 3.84 Mbps compared with Reno's 4.45 Mbps. This is a measured difference in this emulated environment rather than evidence that CUBIC is always worse than Reno.
+
+### 5. Conclusion
+
+The experiment confirms the expected difference between loss-based and model-based congestion control. Reno and CUBIC interpret random packet loss as a congestion signal and sharply reduce their sending rates. Their throughput approximately follows the Mathis relationship as loss increases. BBR maintains nearly full bottleneck throughput because it does not rely on packet loss as its primary congestion signal. Therefore, BBR is substantially more robust to random, non-congestion packet loss in this experiment.
