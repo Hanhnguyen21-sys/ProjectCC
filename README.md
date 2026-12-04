@@ -89,7 +89,7 @@ python3 e1/analyze_e1.py --algo reno
 
 The dashed line marks BDP + B = 166 packets (the point where the queue overflows). The dotted line marks BDP = 83 packets.
 
-![TCP Reno congestion window over time](plots/e1_reno_cwnd_all.png)
+![TCP Reno congestion window over time](plots/e1/e1_reno_cwnd_all.png)
 
 ### 3. Steady-State Throughput: Mean and Standard Deviation
 
@@ -151,7 +151,7 @@ Reno achieved a steady-state throughput of **46.37 ± 0.71 Mbps** across five tr
 ### 1. Regenerating the Plot
 
 Run the following command from the `project-cc` directory. It reads every
-`data/e1/e1_b1_cubic_t*_ss.txt` file and writes `plots/e1_cubic_cwnd_all.png`:
+`data/e1/e1_b1_cubic_t*_ss.txt` file and writes `plots/e1/e1_cubic_cwnd_all.png`:
 
 ```bash
 python3 e1/analyze_e1.py --algo cubic
@@ -159,7 +159,7 @@ python3 e1/analyze_e1.py --algo cubic
 
 The dashed line marks BDP + B = 166 packets (the point where the queue overflows). The dotted line marks BDP = 83 packets.
 
-![TCP Cubic congestion window over time](plots/e1_cubic_cwnd_all.png)
+![TCP Cubic congestion window over time](plots/e1/e1_cubic_cwnd_all.png)
 
 ### 2. Throughput
 
@@ -207,7 +207,7 @@ $$
 ### 1. Regenerating the Plot
 
 Run the following command from the `project-cc` directory. It reads every
-`data/e1/bbr/e1_b1_bbr_t*_ss.txt` file and writes `plots/e1_bbr_cwnd_all.png`:
+`data/e1/bbr/e1_b1_bbr_t*_ss.txt` file and writes `plots/e1/e1_bbr_cwnd_all.png`:
 
 ```bash
 python3 e1/analyze_e1.py --algo bbr
@@ -215,7 +215,7 @@ python3 e1/analyze_e1.py --algo bbr
 
 The dashed line marks BDP + B = 166 packets (the point where the queue overflows). The dotted line marks BDP = 83 packets.
 
-![TCP BBR congestion window over time](plots/e1_bbr_cwnd_all.png)
+![TCP BBR congestion window over time](plots/e1/e1_bbr_cwnd_all.png)
 
 ### 2. Throughput
 
@@ -655,26 +655,26 @@ The reported Jain value for each trial is the mean of the sliding-window fairnes
 ### Five-Trial Summary
 
 | Algorithm | Throughput ratio \(x_0/x_1\) | RTT ratio \(RTT_1/RTT_0\) | Jain fairness |
-|---|---:|---:|---:|
-| Reno | 3.081 ± 0.538 | 2.964 ± 0.013 | 0.800 ± 0.038 |
-| CUBIC | 1.325 ± 0.273 | 2.742 ± 0.009 | 0.951 ± 0.013 |
+| --------- | ---------------------------: | ------------------------: | ------------: |
+| Reno      |                3.081 ± 0.538 |             2.964 ± 0.013 | 0.800 ± 0.038 |
+| CUBIC     |                1.325 ± 0.273 |             2.742 ± 0.009 | 0.951 ± 0.013 |
 
 The ratios and fairness values are averaged across the five individual trials, with the standard deviation shown as the error measurement.
 
 ### Per-Trial Results
 
-| Algorithm | Trial | \(x_0\) (Mbps) | \(x_1\) (Mbps) | \(RTT_0\) (ms) | \(RTT_1\) (ms) | \(x_0/x_1\) | \(RTT_1/RTT_0\) | Jain |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Reno | 1 | 38.85 | 13.77 | 30.48 | 89.86 | 2.82 | 2.95 | 0.790 |
-| Reno | 2 | 37.00 | 12.07 | 30.48 | 90.59 | 3.07 | 2.97 | 0.807 |
-| Reno | 3 | 34.48 | 14.33 | 30.78 | 90.94 | 2.41 | 2.95 | 0.857 |
-| Reno | 4 | 37.25 | 11.46 | 30.57 | 90.58 | 3.25 | 2.96 | 0.792 |
-| Reno | 5 | 38.58 | 9.99 | 30.38 | 90.56 | 3.86 | 2.98 | 0.753 |
-| CUBIC | 1 | 31.75 | 19.00 | 34.04 | 93.71 | 1.67 | 2.75 | 0.930 |
-| CUBIC | 2 | 24.19 | 26.73 | 34.52 | 94.56 | 0.90 | 2.74 | 0.964 |
-| CUBIC | 3 | 29.57 | 22.33 | 34.25 | 93.47 | 1.32 | 2.73 | 0.958 |
-| CUBIC | 4 | 29.77 | 21.95 | 33.89 | 93.09 | 1.36 | 2.75 | 0.956 |
-| CUBIC | 5 | 28.40 | 20.75 | 34.39 | 94.33 | 1.37 | 2.74 | 0.949 |
+| Algorithm | Trial | \(x_0\) (Mbps) | \(x_1\) (Mbps) | \(RTT_0\) (ms) | \(RTT_1\) (ms) | \(x_0/x_1\) | \(RTT_1/RTT_0\) |  Jain |
+| --------- | ----: | -------------: | -------------: | -------------: | -------------: | ----------: | --------------: | ----: |
+| Reno      |     1 |          38.85 |          13.77 |          30.48 |          89.86 |        2.82 |            2.95 | 0.790 |
+| Reno      |     2 |          37.00 |          12.07 |          30.48 |          90.59 |        3.07 |            2.97 | 0.807 |
+| Reno      |     3 |          34.48 |          14.33 |          30.78 |          90.94 |        2.41 |            2.95 | 0.857 |
+| Reno      |     4 |          37.25 |          11.46 |          30.57 |          90.58 |        3.25 |            2.96 | 0.792 |
+| Reno      |     5 |          38.58 |           9.99 |          30.38 |          90.56 |        3.86 |            2.98 | 0.753 |
+| CUBIC     |     1 |          31.75 |          19.00 |          34.04 |          93.71 |        1.67 |            2.75 | 0.930 |
+| CUBIC     |     2 |          24.19 |          26.73 |          34.52 |          94.56 |        0.90 |            2.74 | 0.964 |
+| CUBIC     |     3 |          29.57 |          22.33 |          34.25 |          93.47 |        1.32 |            2.73 | 0.958 |
+| CUBIC     |     4 |          29.77 |          21.95 |          33.89 |          93.09 |        1.36 |            2.75 | 0.956 |
+| CUBIC     |     5 |          28.40 |          20.75 |          34.39 |          94.33 |        1.37 |            2.74 | 0.949 |
 
 ### Plots
 
@@ -812,11 +812,11 @@ The Jain values in the summary table were calculated from each trial's steady-st
 
 ### Five-trial summary
 
-| Buffer size | BBR throughput (Mbps) | CUBIC throughput (Mbps) | BBR share | CUBIC share | Jain fairness |
-|---|---:|---:|---:|---:|---:|
-| 0.1 BDP | 45.012 ± 0.045 | 3.275 ± 0.473 | 0.932 ± 0.009 | 0.068 ± 0.009 | 0.572 ± 0.010 |
-| 1 BDP | 41.573 ± 0.064 | 7.565 ± 0.661 | 0.846 ± 0.011 | 0.154 ± 0.011 | 0.676 ± 0.014 |
-| 4 BDP | 19.374 ± 0.625 | 29.501 ± 0.551 | 0.396 ± 0.012 | 0.604 ± 0.012 | 0.958 ± 0.009 |
+| Buffer size | BBR throughput (Mbps) | CUBIC throughput (Mbps) |     BBR share |   CUBIC share | Jain fairness |
+| ----------- | --------------------: | ----------------------: | ------------: | ------------: | ------------: |
+| 0.1 BDP     |        45.012 ± 0.045 |           3.275 ± 0.473 | 0.932 ± 0.009 | 0.068 ± 0.009 | 0.572 ± 0.010 |
+| 1 BDP       |        41.573 ± 0.064 |           7.565 ± 0.661 | 0.846 ± 0.011 | 0.154 ± 0.011 | 0.676 ± 0.014 |
+| 4 BDP       |        19.374 ± 0.625 |          29.501 ± 0.551 | 0.396 ± 0.012 | 0.604 ± 0.012 | 0.958 ± 0.009 |
 
 The throughput-share and throughput-summary plots include error bars representing the standard deviation across the five trials. The Jain fairness plots show the mean fairness with a shaded ±1-standard-deviation region.
 
@@ -842,23 +842,23 @@ The throughput-share and throughput-summary plots include error bars representin
 
 ### Per-trial results
 
-| Buffer | Trial | BBR (Mbps) | CUBIC (Mbps) | BBR share | CUBIC share | Jain |
-|---|---:|---:|---:|---:|---:|---:|
-| 0.1 BDP | 1 | 45.03 | 3.16 | 0.934 | 0.066 | 0.570 |
-| 0.1 BDP | 2 | 45.05 | 3.51 | 0.928 | 0.072 | 0.577 |
-| 0.1 BDP | 3 | 45.03 | 2.76 | 0.942 | 0.058 | 0.561 |
-| 0.1 BDP | 4 | 45.01 | 2.97 | 0.938 | 0.062 | 0.566 |
-| 0.1 BDP | 5 | 44.94 | 3.97 | 0.919 | 0.081 | 0.588 |
-| 1 BDP | 1 | 41.66 | 7.17 | 0.853 | 0.147 | 0.667 |
-| 1 BDP | 2 | 41.50 | 8.27 | 0.834 | 0.166 | 0.692 |
-| 1 BDP | 3 | 41.56 | 7.40 | 0.849 | 0.151 | 0.673 |
-| 1 BDP | 4 | 41.62 | 8.22 | 0.835 | 0.165 | 0.690 |
-| 1 BDP | 5 | 41.52 | 6.77 | 0.860 | 0.140 | 0.659 |
-| 4 BDP | 1 | 18.66 | 29.70 | 0.386 | 0.614 | 0.950 |
-| 4 BDP | 2 | 20.13 | 28.62 | 0.413 | 0.587 | 0.971 |
-| 4 BDP | 3 | 18.91 | 30.08 | 0.386 | 0.614 | 0.951 |
-| 4 BDP | 4 | 19.88 | 29.40 | 0.403 | 0.597 | 0.964 |
-| 4 BDP | 5 | 19.27 | 29.70 | 0.394 | 0.606 | 0.957 |
+| Buffer  | Trial | BBR (Mbps) | CUBIC (Mbps) | BBR share | CUBIC share |  Jain |
+| ------- | ----: | ---------: | -----------: | --------: | ----------: | ----: |
+| 0.1 BDP |     1 |      45.03 |         3.16 |     0.934 |       0.066 | 0.570 |
+| 0.1 BDP |     2 |      45.05 |         3.51 |     0.928 |       0.072 | 0.577 |
+| 0.1 BDP |     3 |      45.03 |         2.76 |     0.942 |       0.058 | 0.561 |
+| 0.1 BDP |     4 |      45.01 |         2.97 |     0.938 |       0.062 | 0.566 |
+| 0.1 BDP |     5 |      44.94 |         3.97 |     0.919 |       0.081 | 0.588 |
+| 1 BDP   |     1 |      41.66 |         7.17 |     0.853 |       0.147 | 0.667 |
+| 1 BDP   |     2 |      41.50 |         8.27 |     0.834 |       0.166 | 0.692 |
+| 1 BDP   |     3 |      41.56 |         7.40 |     0.849 |       0.151 | 0.673 |
+| 1 BDP   |     4 |      41.62 |         8.22 |     0.835 |       0.165 | 0.690 |
+| 1 BDP   |     5 |      41.52 |         6.77 |     0.860 |       0.140 | 0.659 |
+| 4 BDP   |     1 |      18.66 |        29.70 |     0.386 |       0.614 | 0.950 |
+| 4 BDP   |     2 |      20.13 |        28.62 |     0.413 |       0.587 | 0.971 |
+| 4 BDP   |     3 |      18.91 |        30.08 |     0.386 |       0.614 | 0.951 |
+| 4 BDP   |     4 |      19.88 |        29.40 |     0.403 |       0.597 | 0.964 |
+| 4 BDP   |     5 |      19.27 |        29.70 |     0.394 |       0.606 | 0.957 |
 
 ### Discussion
 
@@ -950,7 +950,6 @@ sudo ./e5/run_e5
 ```
 
 The script runs five trials for Reno, CUBIC, and BBR at each random-loss rate. It stores the JSON throughput results and `ss` sampler logs under `data/e5/`. Completed trials are skipped, so the script can be rerun if interrupted.
-
 
 ### 2. Throughput Results
 
@@ -1124,11 +1123,11 @@ J = 0.5  → one flow receives nearly all bandwidth
 
 The average results across five trials were:
 
-| Algorithm | snd0 throughput | snd1 throughput | snd0 share | snd1 share | Jain index |
-| --------- | --------------- | --------------- | ---------- | ---------- | ---------- |
-| Reno      | 22.65 ± 0.46 Mbps | 22.56 ± 0.83 Mbps | 0.501 | 0.499 | 0.999 |
-| CUBIC     | 21.69 ± 1.90 Mbps | 23.90 ± 2.06 Mbps | 0.476 | 0.524 | 0.992 |
-| BBR       | 22.07 ± 0.58 Mbps | 22.93 ± 0.37 Mbps | 0.490 | 0.510 | 0.999 |
+| Algorithm | snd0 throughput   | snd1 throughput   | snd0 share | snd1 share | Jain index |
+| --------- | ----------------- | ----------------- | ---------- | ---------- | ---------- |
+| Reno      | 22.65 ± 0.46 Mbps | 22.56 ± 0.83 Mbps | 0.501      | 0.499      | 0.999      |
+| CUBIC     | 21.69 ± 1.90 Mbps | 23.90 ± 2.06 Mbps | 0.476      | 0.524      | 0.992      |
+| BBR       | 22.07 ± 0.58 Mbps | 22.93 ± 0.37 Mbps | 0.490      | 0.510      | 0.999      |
 
 ### 5. Throughput Results
 
