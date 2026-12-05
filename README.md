@@ -19,6 +19,16 @@ sudo modprobe tcp_bbr                                # load the BBR kernel modul
 sysctl net.ipv4.tcp_available_congestion_control    # must list reno cubic bbr
 ```
 
+The experiments were run in the `cc` Multipass VM using Ubuntu 22.04.5 LTS
+with 2 CPUs, 4 GB of memory, and a 10 GB disk.
+
+```bash
+uname -r
+python3 --version
+iperf3 --version
+mn --version
+```
+
 ### Apple Silicon Macs only: keep the VM's CPUs awake
 
 When a VM CPU goes idle, macOS wakes it late, so netem's delays (and BBR's pacing) fire tens of milliseconds late. Before using Mininet, open a second VM shell (`multipass shell cc`), run this, and leave that shell open:
@@ -33,7 +43,7 @@ for i in $(seq $(nproc)); do chrt -i 0 sh -c 'while :; do :; done' & done   # on
 pkill -f 'while :'
 ```
 
-### Experiment
+## Running the Experiments
 
 ### 1. Start the network
 
@@ -71,7 +81,7 @@ pip install matplotlib
 ```
 
 Run the following command from the `project-cc` directory. It reads every
-`data/e1/e1_b1_reno_t*_ss.txt` file and writes `plots/e1_reno_cwnd_all.png`:
+`data/e1/reno/e1_b1_reno_t*_ss.txt` file and writes `plots/e1/e1_reno_cwnd_all.png`:
 
 ```bash
 python3 e1/analyze_e1.py --algo reno
@@ -89,7 +99,7 @@ python3 e1/analyze_e1.py --algo reno
 
 The dashed line marks BDP + B = 166 packets (the point where the queue overflows). The dotted line marks BDP = 83 packets.
 
-![TCP Reno congestion window over time](plots/e1_reno_cwnd_all.png)
+![TCP Reno congestion window over time](plots/e1/e1_reno_cwnd_all.png)
 
 ### 3. Steady-State Throughput: Mean and Standard Deviation
 
@@ -115,9 +125,9 @@ Mean ± SD: 46.37 ± 0.71 Mbps
 Link utilization is calculated as:
 
 $$
-U = \frac{\bar{x}}{C} \times 100\\%
-  = \frac{46.37}{50} \times 100\\%
-  = \boxed{92.74\\%}
+U = \frac{\bar{x}}{C} \times 100\%
+  = \frac{46.37}{50} \times 100\%
+  = \boxed{92.74\%}
 $$
 
 Here, $\bar{x}$ is the mean steady-state throughput and $C$ is the bottleneck capacity, both in Mbps.
@@ -151,7 +161,7 @@ Reno achieved a steady-state throughput of **46.37 ± 0.71 Mbps** across five tr
 ### 1. Regenerating the Plot
 
 Run the following command from the `project-cc` directory. It reads every
-`data/e1/e1_b1_cubic_t*_ss.txt` file and writes `plots/e1_cubic_cwnd_all.png`:
+`data/e1/cubic/e1_b1_cubic_t*_ss.txt` file and writes `plots/e1/e1_cubic_cwnd_all.png`:
 
 ```bash
 python3 e1/analyze_e1.py --algo cubic
@@ -159,7 +169,7 @@ python3 e1/analyze_e1.py --algo cubic
 
 The dashed line marks BDP + B = 166 packets (the point where the queue overflows). The dotted line marks BDP = 83 packets.
 
-![TCP Cubic congestion window over time](plots/e1_cubic_cwnd_all.png)
+![TCP Cubic congestion window over time](plots/e1/e1_cubic_cwnd_all.png)
 
 ### 2. Throughput
 
@@ -179,9 +189,9 @@ Mean ± SD: 45.78 ± 2.29 Mbps
 Link utilization is calculated as:
 
 $$
-U = \frac{\bar{x}}{C} \times 100\\%
-  = \frac{45.78}{50} \times 100\\%
-  = \boxed{91.56\\%}
+U = \frac{\bar{x}}{C} \times 100\%
+  = \frac{45.78}{50} \times 100\%
+  = \boxed{91.56\%}
 $$
 
 ### 3. Trends and Deviations
@@ -207,7 +217,7 @@ $$
 ### 1. Regenerating the Plot
 
 Run the following command from the `project-cc` directory. It reads every
-`data/e1/bbr/e1_b1_bbr_t*_ss.txt` file and writes `plots/e1_bbr_cwnd_all.png`:
+`data/e1/bbr/e1_b1_bbr_t*_ss.txt` file and writes `plots/e1/e1_bbr_cwnd_all.png`:
 
 ```bash
 python3 e1/analyze_e1.py --algo bbr
@@ -215,7 +225,7 @@ python3 e1/analyze_e1.py --algo bbr
 
 The dashed line marks BDP + B = 166 packets (the point where the queue overflows). The dotted line marks BDP = 83 packets.
 
-![TCP BBR congestion window over time](plots/e1_bbr_cwnd_all.png)
+![TCP BBR congestion window over time](plots/e1/e1_bbr_cwnd_all.png)
 
 ### 2. Throughput
 
@@ -237,9 +247,9 @@ Mean ± SD: 45.45 ± 1.12 Mbps
 Link utilization is calculated as:
 
 $$
-U = \frac{\bar{x}}{C} \times 100\\%
-  = \frac{45.45}{50} \times 100\\%
-  = \boxed{90.90\\%}
+U = \frac{\bar{x}}{C} \times 100\%
+  = \frac{45.45}{50} \times 100\%
+  = \boxed{90.90\%}
 $$
 
 BBR achieved **45.45 ± 1.12 Mbps** across five trials, **90.90%** of the 50 Mbps bottleneck. That is a little lower than Reno (46.37 Mbps) and CUBIC (46.26 Mbps). The reasons are explained in the Deviations below.
@@ -573,7 +583,7 @@ Mean queueing delay: 5.79 ms, p95: 13.40 ms (predicted peak 79.92 ms)
 
 ## E3 — Two Flows, Same Algorithm, Different RTTs
 
-### Objective
+### 1. Objective
 
 This experiment tests how different round-trip times affect the fairness of two TCP flows sharing the same bottleneck. Reno and CUBIC were tested separately.
 
@@ -582,7 +592,7 @@ The expected behavior was:
 - Reno should favor the flow with the shorter RTT.
 - CUBIC should be less dependent on RTT and therefore share the bottleneck more fairly.
 
-### Setup
+### 2. Setup
 
 The network used the following configuration:
 
@@ -597,7 +607,7 @@ The network used the following configuration:
 
 The propagation RTTs were approximately 20 ms for `snd0` and 80 ms for `snd1`. However, the measured RTTs were higher because both flows shared the bottleneck queue.
 
-### Running the Experiment
+### 3. Running the Experiment
 
 The network was started with:
 
@@ -622,7 +632,7 @@ The analysis and plots were regenerated with:
 python3 e3/analyze_e3.py
 ```
 
-### Analysis Method
+### 4. Analysis Method
 
 For each flow, steady-state throughput was calculated by averaging the iperf3 interval throughputs whose interval began at or after 5 seconds.
 
@@ -652,7 +662,7 @@ A Jain index of 1 indicates perfectly equal sharing. For two flows, 0.5 is the l
 
 The reported Jain value for each trial is the mean of the sliding-window fairness values during steady state. The plots show the mean fairness over the five trials with a ±1 standard-deviation shaded region.
 
-### Five-Trial Summary
+### 5. Five-Trial Summary
 
 | Algorithm | Throughput ratio \(x_0/x_1\) | RTT ratio \(RTT_1/RTT_0\) | Jain fairness |
 |---|---:|---:|---:|
@@ -661,7 +671,7 @@ The reported Jain value for each trial is the mean of the sliding-window fairnes
 
 The ratios and fairness values are averaged across the five individual trials, with the standard deviation shown as the error measurement.
 
-### Per-Trial Results
+### 6. Per-Trial Results
 
 | Algorithm | Trial | \(x_0\) (Mbps) | \(x_1\) (Mbps) | \(RTT_0\) (ms) | \(RTT_1\) (ms) | \(x_0/x_1\) | \(RTT_1/RTT_0\) | Jain |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -676,7 +686,7 @@ The ratios and fairness values are averaged across the five individual trials, w
 | CUBIC | 4 | 29.77 | 21.95 | 33.89 | 93.09 | 1.36 | 2.75 | 0.956 |
 | CUBIC | 5 | 28.40 | 20.75 | 34.39 | 94.33 | 1.37 | 2.74 | 0.949 |
 
-### Plots
+### 7. Plots
 
 The throughput-ratio and throughput-summary plots show error bars representing the standard deviation across the five trials. The Jain fairness plots show the mean fairness with a shaded ±1 standard-deviation region.
 
@@ -692,7 +702,7 @@ alt="Reno Jain fairness over time" width="700"></p>
 <p align="center"><img src="plots/e3/e3_jain_cubic.png"
 alt="CUBIC Jain fairness over time" width="700"></p>
 
-### Discussion
+### 8. Discussion
 
 #### Reno
 
@@ -720,7 +730,7 @@ Differences between individual trials may have been caused by packet bursts, que
 
 ## E4 — BBR versus CUBIC
 
-### Objective
+### 1. Objective
 
 This experiment compares a BBR flow against a CUBIC flow while both flows share the same bottleneck and have the same RTT. The buffer size was varied to determine how it affects throughput sharing and fairness.
 
@@ -730,7 +740,7 @@ The expected behavior was:
 - CUBIC may gain an advantage with deeper buffers.
 - Larger buffers should generally improve fairness but may increase queueing delay.
 
-### Setup
+### 2. Setup
 
 The network used the following configuration:
 
@@ -745,7 +755,7 @@ The network used the following configuration:
 
 The network was restarted whenever the buffer size changed.
 
-### Running the Experiment
+### 3. Running the Experiment
 
 For example, the network for the 0.1-BDP configuration was started with:
 
@@ -776,7 +786,7 @@ The analysis and plots were regenerated with:
 python3 e4/analyze_e4.py
 ```
 
-### Analysis Method
+### 4. Analysis Method
 
 For each flow, steady-state throughput was calculated by averaging the iperf3 interval throughputs whose interval began at or after 5 seconds.
 
@@ -810,7 +820,7 @@ A Jain index of 1 indicates perfectly equal sharing. For two flows, 0.5 is the l
 
 The Jain values in the summary table were calculated from each trial's steady-state average throughputs. The fairness-over-time plot uses a sliding 5-second window.
 
-### Five-trial summary
+### 5. Five-Trial Summary
 
 | Buffer size | BBR throughput (Mbps) | CUBIC throughput (Mbps) | BBR share | CUBIC share | Jain fairness |
 |---|---:|---:|---:|---:|---:|
@@ -840,7 +850,7 @@ The throughput-share and throughput-summary plots include error bars representin
   alt="E4 Jain fairness over time" width="700">
 </p>
 
-### Per-trial results
+### 6. Per-Trial Results
 
 | Buffer | Trial | BBR (Mbps) | CUBIC (Mbps) | BBR share | CUBIC share | Jain |
 |---|---:|---:|---:|---:|---:|---:|
@@ -860,7 +870,7 @@ The throughput-share and throughput-summary plots include error bars representin
 | 4 BDP | 4 | 19.88 | 29.40 | 0.403 | 0.597 | 0.964 |
 | 4 BDP | 5 | 19.27 | 29.70 | 0.394 | 0.606 | 0.957 |
 
-### Discussion
+### 7. Discussion
 
 #### Shallow buffer: 0.1 BDP
 
@@ -880,7 +890,7 @@ With the deepest buffer, CUBIC became the dominant flow. CUBIC received 60.4% of
 
 The deep buffer gave CUBIC enough space to grow and maintain a large congestion window without immediately overflowing the queue. This allowed CUBIC to compete successfully with BBR. The result supports the prediction that CUBIC can outperform BBR when the bottleneck buffer is sufficiently deep.
 
-### Overall conclusion
+### 8. Overall Conclusion
 
 The results support the expected behavior of BBR and CUBIC:
 
@@ -941,7 +951,7 @@ $$
 
 The prediction is converted to Mbps and capped at the 50 Mbps bottleneck capacity.
 
-#### Running the Experiments
+### 2. Running the Experiments
 
 The E5 trials can be run from the project root with:
 
@@ -952,7 +962,7 @@ sudo ./e5/run_e5
 The script runs five trials for Reno, CUBIC, and BBR at each random-loss rate. It stores the JSON throughput results and `ss` sampler logs under `data/e5/`. Completed trials are skipped, so the script can be rerun if interrupted.
 
 
-### 2. Throughput Results
+### 3. Throughput Results
 
 The results were:
 
@@ -974,7 +984,7 @@ The results were:
 | 2%        | CUBIC     | 3.84 ± 0.20       | 22.64    | 1448        | 4.43                     |
 | 2%        | Reno      | 4.45 ± 0.11       | 22.25    | 1447        | 4.51                     |
 
-### 3. Plot
+### 4. Plot
 
 ![Throughput under random packet loss](plots/e5/e5_throughput_vs_loss.png)
 
@@ -982,7 +992,7 @@ The x-axis is the random loss probability $p$ and the y-axis is steady-state thr
 
 The error bars show the standard deviation across the five trials.
 
-### 4. Trends and Deviations
+### 5. Trends and Deviations
 
 #### Trends
 
@@ -1009,7 +1019,7 @@ The error bars show the standard deviation across the five trials.
 
 - **CUBIC is slightly worse than Reno at higher loss rates.** At 2% loss, CUBIC achieves 3.84 Mbps compared with Reno's 4.45 Mbps. This is a measured difference in this emulated environment rather than evidence that CUBIC is always worse than Reno.
 
-### 5. Conclusion
+### 6. Conclusion
 
 The experiment confirms the expected difference between loss-based and model-based congestion control. Reno and CUBIC interpret random packet loss as a congestion signal and sharply reduce their sending rates. Their throughput approximately follows the Mathis relationship as loss increases. BBR maintains nearly full bottleneck throughput because it does not rely on packet loss as its primary congestion signal. Therefore, BBR is substantially more robust to random, non-congestion packet loss in this experiment.
 
@@ -1019,11 +1029,11 @@ This experiment tests whether two flows using the same congestion-control algori
 
 Unlike E3, where the flows have different RTTs, both flows in E6 use the same one-way delay. Reno, CUBIC, and BBR are tested separately.
 
-### Hypothesis
+### 1. Hypothesis
 
 Two flows using the same congestion-control algorithm and identical RTTs should converge toward equal throughput. Each flow should receive approximately half of the available bottleneck bandwidth, resulting in a Jain fairness index close to 1.
 
-### 1. Running the Experiment
+### 2. Running the Experiment
 
 The E6 batch runner executes five trials for each algorithm:
 
@@ -1048,7 +1058,7 @@ Run the complete experiment from the project root:
 sudo ./e6/run_e6
 ```
 
-The runner skips trials that already results, so it can rerun after an interruption.
+The runner skips trials that already have results, so it can rerun after an interruption.
 
 The raw data is stored as:
 
@@ -1066,7 +1076,7 @@ data/e6/reno/t1_snd0.json
 data/e6/reno/t1_snd1.json
 ```
 
-### 2. Regenerating the Analysis
+### 3. Regenerating the Analysis
 
 After all trials have been completed, run:
 
@@ -1102,7 +1112,7 @@ The throughput plots show the mean throughput over the five trials. The shaded r
 
 The Jain plots show fairness using a sliding five-second window. The dashed horizontal line at 1.0 represents perfect fairness.
 
-### 3. Jain's Fairness Index
+### 4. Jain's Fairness Index
 
 For two flows, Jain's fairness index is:
 
@@ -1116,11 +1126,11 @@ The index has the following interpretation:
 
 ```text
 J = 1.0  → perfectly equal sharing
-J ≈ 1.0  → highly fair sharing (squiggly equals)
+J ≈ 1.0  → nearly equal sharing
 J = 0.5  → one flow receives nearly all bandwidth
 ```
 
-### 4. Results
+### 5. Results
 
 The average results across five trials were:
 
@@ -1130,7 +1140,7 @@ The average results across five trials were:
 | CUBIC     | 21.69 ± 1.90 Mbps | 23.90 ± 2.06 Mbps | 0.476 | 0.524 | 0.992 |
 | BBR       | 22.07 ± 0.58 Mbps | 22.93 ± 0.37 Mbps | 0.490 | 0.510 | 0.999 |
 
-### 5. Throughput Results
+### 6. Throughput Results
 
 #### Reno
 
@@ -1156,7 +1166,7 @@ The BBR flows fluctuate considerably over time, but their average throughputs re
 
 Neither flow consistently dominates. The variation is consistent with BBR's pacing and probing behavior, as well as scheduling variation in the virtual machine.
 
-### 6. Jain Fairness Results
+### 7. Jain Fairness Results
 
 #### Reno
 
@@ -1180,7 +1190,7 @@ BBR also achieves an overall Jain index of 0.999. However, the sliding fairness 
 
 Therefore, BBR is highly fair over the full experiment even though its short-term allocation can fluctuate during probing.
 
-### 7. Trends and Deviations
+### 8. Trends and Deviations
 
 1. **Equal-RTT flows share bandwidth fairly.** All three algorithms produced throughput shares close to 50% for both senders.
 
@@ -1194,9 +1204,9 @@ Therefore, BBR is highly fair over the full experiment even though its short-ter
 
 6. **The overall Jain index and sliding Jain index measure different behavior.** The summary Jain index is calculated from the average throughput over the full steady-state period. The Jain plots use a sliding five-second window, so they reveal temporary unfairness that may disappear in the full-trial average.
 
-### 8. Conclusion
+### 9. Conclusion
 
-The results of the experiment supports our hypothesis that equal-RTT flows using the same congestion-control algorithm share the bottleneck approximately equally.
+The results of the experiment support our hypothesis that equal-RTT flows using the same congestion-control algorithm share the bottleneck approximately equally.
 
 Reno and BBR both achieved an overall Jain fairness index of 0.999. CUBIC achieved 0.992, showing a small but still minor imbalance. Therefore, the experiment shows that removing RTT differences substantially improves fairness and that all three algorithms can provide highly fair sharing when competing flows have the same RTT.
 
@@ -1215,7 +1225,7 @@ The UDP sender uses:
 The experiment tests whether this basic controller can share bandwidth fairly
 with a standard TCP CUBIC flow.
 
-### Running the Experiments
+### 1. Running the Experiments
 
 Run the following commands from the project root inside the Multipass VM:
 
@@ -1238,7 +1248,7 @@ The UDP flow runs from `snd0` to `rcv0`, while the TCP CUBIC flow runs from
 `snd1` to `rcv1`. Both flows share the same 50 Mbps bottleneck and 20 ms
 minimum RTT.
 
-### Regenerating the Analysis
+### 2. Regenerating the Analysis
 
 After all five trials finish, run:
 
@@ -1271,7 +1281,7 @@ plots/e7/e7_trial4.png
 plots/e7/e7_trial5.png
 ```
 
-### Results
+### 3. Results
 
 | Trial | UDP Mbps | CUBIC Mbps | UDP share | CUBIC share | Jain | UDP losses | UDP RTT (ms) | UDP cwnd |
 |------:|---------:|-----------:|----------:|------------:|-----:|------------:|-------------:|---------:|
@@ -1293,7 +1303,7 @@ UDP RTT:          31.34 ms
 UDP cwnd:         3.90 packets
 ```
 
-### Interpretation
+### 4. Interpretation
 
 The toy UDP controller receives very little bandwidth compared with CUBIC.
 CUBIC consistently obtains approximately 46 Mbps, while the UDP flow receives
