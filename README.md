@@ -127,7 +127,7 @@ Link utilization is calculated as:
 $$
 U = \frac{\bar{x}}{C} \times 100\%
   = \frac{46.37}{50} \times 100\%
-  = {92.74\%}
+  = 92.74\%
 $$
 
 Here, $\bar{x}$ is the mean steady-state throughput and $C$ is the bottleneck capacity, both in Mbps.
@@ -249,7 +249,7 @@ Link utilization is calculated as:
 $$
 U = \frac{\bar{x}}{C} \times 100\%
   = \frac{45.45}{50} \times 100\%
-  = {90.90\%}
+  = 90.90\%
 $$
 
 BBR achieved **45.45 ± 1.12 Mbps** across five trials, **90.90%** of the 50 Mbps bottleneck. That is a little lower than Reno (46.37 Mbps) and CUBIC (46.26 Mbps). The reasons are explained in the Deviations below.
