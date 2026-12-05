@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Run E7: toy UDP congestion control versus TCP CUBIC."""
+
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from mininet.link import TCLink
+from mininet.log import setLogLevel
+from mininet.net import Mininet
+from mininet.node import OVSBridge
+
+from dumbbell import Dumbbell
+
+
+def valid_json(path):
+    """Return True if a usable result file already exists."""
+    if not path.is_file() or path.stat().st_size == 0:
+        return False
+
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return False
+
+    return bool(
+        data.get("samples")
+        or data.get("intervals")
+        or "packets_received" in data
+    )
+
+
+def configure_network(net):
+    """Disable offloading and start iperf3 receivers."""
+    for node in net.hosts + net.switches:
+        for interface in node.intfNames():
+            if interface != "lo":
+                node.cmd(
+                    f"ethtool -K {interface} "
+                    "tso off gso off gro off"
+                )
+
+    for host in net.hosts:
+        host.cmd(
+            "sysctl -w net.ipv4.tcp_no_metrics_save=1"
+        )
+
+        if host.name.startswith("rcv"):
+            host.cmd("iperf3 -s -D")
+
+
+def main():
+    """Run five E7 trials."""
+    if os.geteuid() != 0:
+        raise SystemExit(
+            "Run this script with: sudo ./e7/run_e7"
+        )
+
+    data_dir = PROJECT_ROOT / "data" / "e7"
+    data_dir.mkdir(parents=True, exist_ok=True)
+
+    for trial in range(1, 6):
+        udp_log = data_dir / f"t{trial}_udp.json"
+        cubic_log = data_dir / f"t{trial}_cubic.json"
+        receiver_log = data_dir / f"t{trial}_receiver.json"
+
+        if (
+            valid_json(udp_log)
+            and valid_json(cubic_log)
+            and valid_json(receiver_log)
+        ):
+            print(
+                f"Skipping existing trial {trial}",
+                flush=True
+            )
+            continue
+
+        print(
+            f"Starting E7 trial {trial}",
+            flush=True
+        )
+
+        net = None
+
+        try:
+            topology = Dumbbell(
+                bw=50,
+                delay="10ms",
+                q=83
+            )
+
+            net = Mininet(
+                topo=topology,
+                link=TCLink,
+                switch=OVSBridge,
+                controller=None
+            )
+
+            net.start()
+            configure_network(net)
+
+            snd0, snd1, rcv0 = net.get(
+                "snd0",
+                "snd1",
+                "rcv0"
+            )
+
+            # Start the custom UDP receiver.
+            rcv0.cmd(
+                f"python3 {PROJECT_ROOT}/e7/receiver.py "
+                f"--bind 10.0.0.101 "
+                f"--port 5000 "
+                f"--duration 70 "
+                f"--log {receiver_log} &"
+            )
+
+            time.sleep(1)
+
+            # Start the competing TCP CUBIC flow.
+            snd1.cmd(
+                f"iperf3 -c 10.0.0.102 "
+                f"-C cubic "
+                f"-t 60 "
+                f"-i 0.5 "
+                f"-J "
+                f"--logfile {cubic_log} &"
+            )
+
+            # Run the custom sender for 60 seconds.
+            snd0.cmd(
+                f"python3 {PROJECT_ROOT}/e7/sender.py "
+                f"--destination 10.0.0.101 "
+                f"--port 5000 "
+                f"--duration 60 "
+                f"--log {udp_log}"
+            )
+
+            # Allow the receiver to finish and write its JSON file.
+            time.sleep(12)
+
+        finally:
+            if net is not None:
+                net.stop()
+
+    print("E7 batch run complete.", flush=True)
+
+
+if __name__ == "__main__":
+    setLogLevel("info")
+    main()

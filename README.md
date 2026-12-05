@@ -1199,3 +1199,118 @@ Therefore, BBR is highly fair over the full experiment even though its short-ter
 The results of the experiment supports our hypothesis that equal-RTT flows using the same congestion-control algorithm share the bottleneck approximately equally.
 
 Reno and BBR both achieved an overall Jain fairness index of 0.999. CUBIC achieved 0.992, showing a small but still minor imbalance. Therefore, the experiment shows that removing RTT differences substantially improves fairness and that all three algorithms can provide highly fair sharing when competing flows have the same RTT.
+
+## E7 — Toy UDP Congestion Control versus TCP CUBIC
+
+This experiment compares a simple user-space UDP congestion controller against a competing
+TCP CUBIC flow sharing the same 50 Mbps bottleneck.
+
+The UDP sender uses:
+
+- additive increase after successful acknowledgements;
+- multiplicative decrease after packet timeouts;
+- a delay signal that reduces the congestion window when RTT increases;
+- paced packet transmission.
+
+The experiment tests whether this basic controller can share bandwidth fairly
+with a standard TCP CUBIC flow.
+
+### Running the Experiments
+
+Run the following commands from the project root inside the Multipass VM:
+
+```bash
+cd ~/ProjectCC
+
+sudo mn -c
+sudo ./e7/run_e7
+```
+
+The batch runner performs five 60-second trials. Each trial creates:
+
+```text
+data/e7/t<trial>_udp.json
+data/e7/t<trial>_cubic.json
+data/e7/t<trial>_receiver.json
+```
+
+The UDP flow runs from `snd0` to `rcv0`, while the TCP CUBIC flow runs from
+`snd1` to `rcv1`. Both flows share the same 50 Mbps bottleneck and 20 ms
+minimum RTT.
+
+### Regenerating the Analysis
+
+After all five trials finish, run:
+
+```bash
+python3 e7/analyze_e7.py | tee data/e7/e7_analysis.txt
+```
+
+The analysis excludes the first five seconds of each trial so that startup
+behavior does not dominate the steady-state results.
+
+The script calculates:
+
+- average UDP throughput;
+- average TCP CUBIC throughput;
+- each flow's throughput share;
+- Jain's fairness index;
+- UDP packet losses;
+- UDP smoothed RTT;
+- average UDP congestion-window size.
+
+It produces:
+
+```text
+data/e7/e7_summary.csv
+data/e7/e7_analysis.txt
+plots/e7/e7_trial1.png
+plots/e7/e7_trial2.png
+plots/e7/e7_trial3.png
+plots/e7/e7_trial4.png
+plots/e7/e7_trial5.png
+```
+
+### Results
+
+| Trial | UDP Mbps | CUBIC Mbps | UDP share | CUBIC share | Jain | UDP losses | UDP RTT (ms) | UDP cwnd |
+|------:|---------:|-----------:|----------:|------------:|-----:|------------:|-------------:|---------:|
+| 1 | 1.06 | 46.48 | 0.022 | 0.978 | 0.523 | 4 | 33.03 | 3.50 |
+| 2 | 1.37 | 45.67 | 0.029 | 0.971 | 0.530 | 9 | 31.20 | 3.90 |
+| 3 | 1.41 | 45.68 | 0.030 | 0.970 | 0.531 | 4 | 30.41 | 4.23 |
+| 4 | 1.25 | 45.82 | 0.026 | 0.974 | 0.527 | 10 | 31.16 | 3.92 |
+| 5 | 1.29 | 45.78 | 0.027 | 0.973 | 0.528 | 9 | 30.89 | 3.97 |
+
+Across the five trials, the average results were approximately:
+
+```text
+UDP throughput:   1.28 Mbps
+CUBIC throughput: 45.89 Mbps
+UDP share:        2.7%
+CUBIC share:      97.3%
+Jain fairness:    0.528
+UDP RTT:          31.34 ms
+UDP cwnd:         3.90 packets
+```
+
+### Interpretation
+
+The toy UDP controller receives very little bandwidth compared with CUBIC.
+CUBIC consistently obtains approximately 46 Mbps, while the UDP flow receives
+only about 1.1–1.4 Mbps.
+
+The UDP flow's average congestion window remains small, generally around
+4 packets. The occasional spikes in the congestion-window plots show moments
+where the controller increases its sending window, but these increases do not
+produce sustained throughput.
+
+The Jain fairness index is approximately `0.53`. For two flows, `0.5` is the
+lowest possible value, representing almost completely unequal sharing.
+Therefore, E7 demonstrates that this simple user-space controller is not
+TCP-friendly: TCP CUBIC dominates the bottleneck.
+
+This result is expected for a basic educational controller. Unlike a mature
+TCP implementation, it does not include advanced loss recovery, slow-start
+behavior, retransmission strategies, or the extensive fairness mechanisms
+used by CUBIC. The experiment shows why user-space congestion control must be
+carefully designed if it is expected to compete fairly with TCP.

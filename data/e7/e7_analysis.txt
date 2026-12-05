@@ -1,0 +1,9 @@
+trial  UDP Mbps  CUBIC Mbps  UDP share  CUBIC share  Jain  UDP losses  UDP RTT  UDP cwnd
+    1      1.06       46.48      0.022        0.978  0.523           4    33.03      3.50
+    2      1.37       45.67      0.029        0.971  0.530           9    31.20      3.90
+    3      1.41       45.68      0.030        0.970  0.531           4    30.41      4.23
+    4      1.25       45.82      0.026        0.974  0.527          10    31.16      3.92
+    5      1.29       45.78      0.027        0.973  0.528           9    30.89      3.97
+
+Saved /home/ubuntu/ProjectCC/data/e7/e7_summary.csv
+Saved plots to /home/ubuntu/ProjectCC/plots/e7
