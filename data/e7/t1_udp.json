@@ -1,0 +1,1082 @@
+{
+  "duration_s": 60.00076375800563,
+  "bytes_sent": 7908736,
+  "packets_sent": 5617,
+  "packets_acked": 5610,
+  "losses": 4,
+  "final_cwnd": 3.3333334239491466,
+  "final_srtt_ms": 29.441490302720517,
+  "samples": [
+    {
+      "time_s": 0.5012029850040562,
+      "throughput_mbps": 0.9214310644942837,
+      "cwnd": 3.345073810243435,
+      "inflight": 3,
+      "srtt_ms": 37.181964889134335,
+      "bytes_acked": 57728,
+      "losses": 0
+    },
+    {
+      "time_s": 1.002130159002263,
+      "throughput_mbps": 0.944424707935077,
+      "cwnd": 3.333334334301094,
+      "inflight": 3,
+      "srtt_ms": 34.84630788921891,
+      "bytes_acked": 116864,
+      "losses": 0
+    },
+    {
+      "time_s": 1.5030424190044869,
+      "throughput_mbps": 1.1243486034809762,
+      "cwnd": 3.8744118600528323,
+      "inflight": 3,
+      "srtt_ms": 26.157853346758998,
+      "bytes_acked": 187264,
+      "losses": 2
+    },
+    {
+      "time_s": 2.003993733000243,
+      "throughput_mbps": 1.0568052926685902,
+      "cwnd": 3.3456211462859975,
+      "inflight": 3,
+      "srtt_ms": 36.60684683464617,
+      "bytes_acked": 253440,
+      "losses": 2
+    },
+    {
+      "time_s": 2.5044676219986286,
+      "throughput_mbps": 1.102826765057828,
+      "cwnd": 3.344459559066954,
+      "inflight": 3,
+      "srtt_ms": 29.886120668170996,
+      "bytes_acked": 322432,
+      "losses": 2
+    },
+    {
+      "time_s": 3.0049342019992764,
+      "throughput_mbps": 0.9903078842934097,
+      "cwnd": 3.3333339403663493,
+      "inflight": 3,
+      "srtt_ms": 32.11520838144236,
+      "bytes_acked": 384384,
+      "losses": 2
+    },
+    {
+      "time_s": 3.5054324610027834,
+      "throughput_mbps": 0.9677396300325715,
+      "cwnd": 3.3333333333746467,
+      "inflight": 3,
+      "srtt_ms": 33.58020964248949,
+      "bytes_acked": 444928,
+      "losses": 2
+    },
+    {
+      "time_s": 4.006279255001573,
+      "throughput_mbps": 0.9445762769545519,
+      "cwnd": 3.333333333333337,
+      "inflight": 3,
+      "srtt_ms": 35.56815740546275,
+      "bytes_acked": 504064,
+      "losses": 2
+    },
+    {
+      "time_s": 4.507316372000787,
+      "throughput_mbps": 0.8767733668735147,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 37.87300355442829,
+      "bytes_acked": 558976,
+      "losses": 2
+    },
+    {
+      "time_s": 5.008404002001043,
+      "throughput_mbps": 1.1464342075251508,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 28.764607690631838,
+      "bytes_acked": 630784,
+      "losses": 2
+    },
+    {
+      "time_s": 5.5094310640051845,
+      "throughput_mbps": 1.0341636995163297,
+      "cwnd": 3.333333333333334,
+      "inflight": 2,
+      "srtt_ms": 31.38426327551047,
+      "bytes_acked": 695552,
+      "losses": 2
+    },
+    {
+      "time_s": 6.009598962999007,
+      "throughput_mbps": 0.9908992580231963,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 34.408351276218916,
+      "bytes_acked": 757504,
+      "losses": 2
+    },
+    {
+      "time_s": 6.5100220540043665,
+      "throughput_mbps": 0.9453760398017553,
+      "cwnd": 3.333333333333334,
+      "inflight": 2,
+      "srtt_ms": 35.675542930233256,
+      "bytes_acked": 816640,
+      "losses": 2
+    },
+    {
+      "time_s": 7.010626642004354,
+      "throughput_mbps": 0.8775309106835655,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 36.59036565143582,
+      "bytes_acked": 871552,
+      "losses": 2
+    },
+    {
+      "time_s": 7.510757567004475,
+      "throughput_mbps": 0.8783620009098486,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 37.36256503632423,
+      "bytes_acked": 926464,
+      "losses": 2
+    },
+    {
+      "time_s": 8.011189854005352,
+      "throughput_mbps": 0.810307429263232,
+      "cwnd": 3.176005725997747,
+      "inflight": 3,
+      "srtt_ms": 29.057089664548396,
+      "bytes_acked": 977152,
+      "losses": 3
+    },
+    {
+      "time_s": 8.512373018005746,
+      "throughput_mbps": 1.0787912261146388,
+      "cwnd": 3.3333299283121995,
+      "inflight": 3,
+      "srtt_ms": 31.081310829825085,
+      "bytes_acked": 1044736,
+      "losses": 3
+    },
+    {
+      "time_s": 9.013469941004587,
+      "throughput_mbps": 1.0115408351872337,
+      "cwnd": 3.333333333185024,
+      "inflight": 2,
+      "srtt_ms": 33.27814237985365,
+      "bytes_acked": 1108096,
+      "losses": 3
+    },
+    {
+      "time_s": 9.514621987000282,
+      "throughput_mbps": 0.9215247222675544,
+      "cwnd": 3.3333333333333175,
+      "inflight": 3,
+      "srtt_ms": 35.54833592601492,
+      "bytes_acked": 1165824,
+      "losses": 3
+    },
+    {
+      "time_s": 10.015251138000167,
+      "throughput_mbps": 0.8999875438737763,
+      "cwnd": 3.3333333333333335,
+      "inflight": 3,
+      "srtt_ms": 36.47804614526101,
+      "bytes_acked": 1222144,
+      "losses": 3
+    },
+    {
+      "time_s": 10.51608382500126,
+      "throughput_mbps": 0.8771312484223719,
+      "cwnd": 3.3333333333333335,
+      "inflight": 3,
+      "srtt_ms": 37.33834227072873,
+      "bytes_acked": 1277056,
+      "losses": 3
+    },
+    {
+      "time_s": 11.017158836002636,
+      "throughput_mbps": 0.8767070605298928,
+      "cwnd": 3.3333333333333335,
+      "inflight": 2,
+      "srtt_ms": 38.70611135202266,
+      "bytes_acked": 1331968,
+      "losses": 3
+    },
+    {
+      "time_s": 11.517356702999678,
+      "throughput_mbps": 0.8106871835229129,
+      "cwnd": 3.3333333333333335,
+      "inflight": 3,
+      "srtt_ms": 39.71699012915525,
+      "bytes_acked": 1382656,
+      "losses": 3
+    },
+    {
+      "time_s": 12.018176091005444,
+      "throughput_mbps": 1.0345925345726321,
+      "cwnd": 3.3333333333333335,
+      "inflight": 3,
+      "srtt_ms": 32.693287962574814,
+      "bytes_acked": 1447424,
+      "losses": 3
+    },
+    {
+      "time_s": 12.518975306003995,
+      "throughput_mbps": 1.2595546900005121,
+      "cwnd": 5.595895341778607,
+      "inflight": 4,
+      "srtt_ms": 25.349937803273843,
+      "bytes_acked": 1526272,
+      "losses": 3
+    },
+    {
+      "time_s": 13.020010088999697,
+      "throughput_mbps": 1.9109252141646458,
+      "cwnd": 3.6127985407670007,
+      "inflight": 3,
+      "srtt_ms": 26.631844833212195,
+      "bytes_acked": 1645952,
+      "losses": 3
+    },
+    {
+      "time_s": 13.5202914610054,
+      "throughput_mbps": 1.0807358223880412,
+      "cwnd": 3.333339892230857,
+      "inflight": 3,
+      "srtt_ms": 29.100062283882238,
+      "bytes_acked": 1713536,
+      "losses": 3
+    },
+    {
+      "time_s": 14.021248105003906,
+      "throughput_mbps": 1.0792790283895544,
+      "cwnd": 3.3333333334796023,
+      "inflight": 3,
+      "srtt_ms": 30.810200049936775,
+      "bytes_acked": 1781120,
+      "losses": 3
+    },
+    {
+      "time_s": 14.521852828998817,
+      "throughput_mbps": 1.0125353911066022,
+      "cwnd": 3.3333333333333406,
+      "inflight": 3,
+      "srtt_ms": 33.091655218654054,
+      "bytes_acked": 1844480,
+      "losses": 3
+    },
+    {
+      "time_s": 15.023026196999126,
+      "throughput_mbps": 0.9439607732701957,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 34.805444820482464,
+      "bytes_acked": 1903616,
+      "losses": 3
+    },
+    {
+      "time_s": 15.523784602002706,
+      "throughput_mbps": 0.9222491233006825,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 36.72859602915512,
+      "bytes_acked": 1961344,
+      "losses": 3
+    },
+    {
+      "time_s": 16.024691146005352,
+      "throughput_mbps": 0.9669508330429026,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 28.36249476775043,
+      "bytes_acked": 2021888,
+      "losses": 3
+    },
+    {
+      "time_s": 16.524873221002053,
+      "throughput_mbps": 1.1259899707595773,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 30.626061219888363,
+      "bytes_acked": 2092288,
+      "losses": 3
+    },
+    {
+      "time_s": 17.025086722002015,
+      "throughput_mbps": 1.0133273072132425,
+      "cwnd": 4.164411216286025,
+      "inflight": 4,
+      "srtt_ms": 30.211024649661038,
+      "bytes_acked": 2155648,
+      "losses": 3
+    },
+    {
+      "time_s": 17.525587721000193,
+      "throughput_mbps": 2.7231593997377086,
+      "cwnd": 3.6428905273269976,
+      "inflight": 3,
+      "srtt_ms": 26.205231658015535,
+      "bytes_acked": 2326016,
+      "losses": 3
+    },
+    {
+      "time_s": 18.025824153999565,
+      "throughput_mbps": 1.2834890816535256,
+      "cwnd": 3.334795991374031,
+      "inflight": 3,
+      "srtt_ms": 27.90677652573707,
+      "bytes_acked": 2406272,
+      "losses": 3
+    },
+    {
+      "time_s": 18.526544309999736,
+      "throughput_mbps": 1.1472755652356932,
+      "cwnd": 3.3333333500385165,
+      "inflight": 3,
+      "srtt_ms": 30.186132749136938,
+      "bytes_acked": 2478080,
+      "losses": 3
+    },
+    {
+      "time_s": 19.027450813999167,
+      "throughput_mbps": 1.0119253712077487,
+      "cwnd": 3.333333333334062,
+      "inflight": 3,
+      "srtt_ms": 32.16044856146512,
+      "bytes_acked": 2541440,
+      "losses": 3
+    },
+    {
+      "time_s": 19.528305699001066,
+      "throughput_mbps": 1.6867161034014788,
+      "cwnd": 5.1353752860496815,
+      "inflight": 5,
+      "srtt_ms": 27.986675500230984,
+      "bytes_acked": 2647040,
+      "losses": 3
+    },
+    {
+      "time_s": 20.028329897999356,
+      "throughput_mbps": 1.3966684040473585,
+      "cwnd": 3.3415975138027667,
+      "inflight": 3,
+      "srtt_ms": 27.46654828834108,
+      "bytes_acked": 2734336,
+      "losses": 3
+    },
+    {
+      "time_s": 20.529284868003742,
+      "throughput_mbps": 1.1242527447029196,
+      "cwnd": 3.3333334514664243,
+      "inflight": 3,
+      "srtt_ms": 29.54877716046993,
+      "bytes_acked": 2804736,
+      "losses": 3
+    },
+    {
+      "time_s": 21.0298918710032,
+      "throughput_mbps": 1.057532149626305,
+      "cwnd": 3.333333333336627,
+      "inflight": 3,
+      "srtt_ms": 31.00469504696085,
+      "bytes_acked": 2870912,
+      "losses": 3
+    },
+    {
+      "time_s": 21.53048673300509,
+      "throughput_mbps": 0.9900541088616466,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 33.20074820561938,
+      "bytes_acked": 2932864,
+      "losses": 3
+    },
+    {
+      "time_s": 22.031082665998838,
+      "throughput_mbps": 0.9450496274924981,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 35.391774296324776,
+      "bytes_acked": 2992000,
+      "losses": 3
+    },
+    {
+      "time_s": 22.531335716004833,
+      "throughput_mbps": 0.9456973825433563,
+      "cwnd": 3.8123288973112706,
+      "inflight": 3,
+      "srtt_ms": 32.03189826084315,
+      "bytes_acked": 3051136,
+      "losses": 3
+    },
+    {
+      "time_s": 23.03158339800575,
+      "throughput_mbps": 1.1483591442187753,
+      "cwnd": 3.3333392939045177,
+      "inflight": 3,
+      "srtt_ms": 28.940770828350235,
+      "bytes_acked": 3122944,
+      "losses": 3
+    },
+    {
+      "time_s": 23.532578233003733,
+      "throughput_mbps": 1.0567134888768508,
+      "cwnd": 3.3333333334994903,
+      "inflight": 3,
+      "srtt_ms": 31.56622569192122,
+      "bytes_acked": 3189120,
+      "losses": 3
+    },
+    {
+      "time_s": 24.033407834998798,
+      "throughput_mbps": 2.0016708197888797,
+      "cwnd": 9.423900840250207,
+      "inflight": 8,
+      "srtt_ms": 25.26905718062609,
+      "bytes_acked": 3314432,
+      "losses": 3
+    },
+    {
+      "time_s": 24.534000983003352,
+      "throughput_mbps": 2.182626758586913,
+      "cwnd": 3.3650556179071938,
+      "inflight": 3,
+      "srtt_ms": 26.501783705685042,
+      "bytes_acked": 3451008,
+      "losses": 3
+    },
+    {
+      "time_s": 25.03501787099958,
+      "throughput_mbps": 1.1465960804185975,
+      "cwnd": 3.3333336976921397,
+      "inflight": 3,
+      "srtt_ms": 28.928020843362923,
+      "bytes_acked": 3522816,
+      "losses": 3
+    },
+    {
+      "time_s": 25.536006228001497,
+      "throughput_mbps": 1.0792107090782805,
+      "cwnd": 3.333333333341459,
+      "inflight": 3,
+      "srtt_ms": 31.15016486950781,
+      "bytes_acked": 3590400,
+      "losses": 3
+    },
+    {
+      "time_s": 26.036168484999507,
+      "throughput_mbps": 1.2611587363388552,
+      "cwnd": 7.612884761910833,
+      "inflight": 7,
+      "srtt_ms": 24.625398733984763,
+      "bytes_acked": 3669248,
+      "losses": 3
+    },
+    {
+      "time_s": 26.537255937000737,
+      "throughput_mbps": 2.382785669909512,
+      "cwnd": 3.7224837107930817,
+      "inflight": 3,
+      "srtt_ms": 26.431643230157494,
+      "bytes_acked": 3818496,
+      "losses": 3
+    },
+    {
+      "time_s": 27.03824982199876,
+      "throughput_mbps": 1.1916153427748006,
+      "cwnd": 3.33333638460848,
+      "inflight": 3,
+      "srtt_ms": 28.446269042191975,
+      "bytes_acked": 3893120,
+      "losses": 3
+    },
+    {
+      "time_s": 27.538318739003444,
+      "throughput_mbps": 1.1037198698651205,
+      "cwnd": 3.3333333333877704,
+      "inflight": 3,
+      "srtt_ms": 30.081929964554092,
+      "bytes_acked": 3962112,
+      "losses": 3
+    },
+    {
+      "time_s": 28.039342673000647,
+      "throughput_mbps": 1.0116881961228414,
+      "cwnd": 3.333333333333336,
+      "inflight": 3,
+      "srtt_ms": 32.118616454226014,
+      "bytes_acked": 4025472,
+      "losses": 3
+    },
+    {
+      "time_s": 28.540290632001415,
+      "throughput_mbps": 0.9443855224875248,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 34.283151211814065,
+      "bytes_acked": 4084608,
+      "losses": 3
+    },
+    {
+      "time_s": 29.040839042005246,
+      "throughput_mbps": 0.9451393522484267,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 36.18864973206497,
+      "bytes_acked": 4143744,
+      "losses": 3
+    },
+    {
+      "time_s": 29.540919101003965,
+      "throughput_mbps": 0.8784513441299306,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 37.93461974711364,
+      "bytes_acked": 4198656,
+      "losses": 3
+    },
+    {
+      "time_s": 30.041070930004935,
+      "throughput_mbps": 0.8107618056900351,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 39.22285214110971,
+      "bytes_acked": 4249344,
+      "losses": 3
+    },
+    {
+      "time_s": 30.541795549004746,
+      "throughput_mbps": 0.9448067501553747,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 30.432543313954916,
+      "bytes_acked": 4308480,
+      "losses": 3
+    },
+    {
+      "time_s": 31.041820746002486,
+      "throughput_mbps": 1.0362357799387898,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 32.213619910125296,
+      "bytes_acked": 4373248,
+      "losses": 3
+    },
+    {
+      "time_s": 31.542075534001924,
+      "throughput_mbps": 0.9907271492233207,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 34.91654487398361,
+      "bytes_acked": 4435200,
+      "losses": 3
+    },
+    {
+      "time_s": 32.043223535001744,
+      "throughput_mbps": 0.8765793720090249,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 36.80885408294521,
+      "bytes_acked": 4490112,
+      "losses": 3
+    },
+    {
+      "time_s": 32.54440429399983,
+      "throughput_mbps": 0.8765220773403135,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 38.176579285332856,
+      "bytes_acked": 4545024,
+      "losses": 3
+    },
+    {
+      "time_s": 33.04550316800305,
+      "throughput_mbps": 0.8092295174412927,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 39.13013241383542,
+      "bytes_acked": 4595712,
+      "losses": 3
+    },
+    {
+      "time_s": 33.546102951004286,
+      "throughput_mbps": 0.8775393336495243,
+      "cwnd": 3.333333333333334,
+      "inflight": 2,
+      "srtt_ms": 40.10273224773009,
+      "bytes_acked": 4650624,
+      "losses": 3
+    },
+    {
+      "time_s": 34.0466097880053,
+      "throughput_mbps": 0.9902282313857738,
+      "cwnd": 3.333333333333334,
+      "inflight": 2,
+      "srtt_ms": 29.809199204893215,
+      "bytes_acked": 4712576,
+      "losses": 3
+    },
+    {
+      "time_s": 34.547209820004355,
+      "throughput_mbps": 1.035045878704572,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 31.39146674049726,
+      "bytes_acked": 4777344,
+      "losses": 3
+    },
+    {
+      "time_s": 35.04797577499994,
+      "throughput_mbps": 1.012209386327926,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 33.35208552944386,
+      "bytes_acked": 4840704,
+      "losses": 3
+    },
+    {
+      "time_s": 35.54851428200345,
+      "throughput_mbps": 1.1926994459904992,
+      "cwnd": 5.708344075992703,
+      "inflight": 5,
+      "srtt_ms": 25.789114729594036,
+      "bytes_acked": 4915328,
+      "losses": 3
+    },
+    {
+      "time_s": 36.04894252500526,
+      "throughput_mbps": 1.2829971309146957,
+      "cwnd": 3.3349340646243713,
+      "inflight": 3,
+      "srtt_ms": 32.755364277088916,
+      "bytes_acked": 4995584,
+      "losses": 3
+    },
+    {
+      "time_s": 36.549361381999915,
+      "throughput_mbps": 1.080438901217852,
+      "cwnd": 3.3333333690415485,
+      "inflight": 3,
+      "srtt_ms": 30.099133862982438,
+      "bytes_acked": 5063168,
+      "losses": 3
+    },
+    {
+      "time_s": 37.04982496800221,
+      "throughput_mbps": 1.0353280727953336,
+      "cwnd": 3.333333333334578,
+      "inflight": 3,
+      "srtt_ms": 32.09960581819033,
+      "bytes_acked": 5127936,
+      "losses": 3
+    },
+    {
+      "time_s": 37.55001694400562,
+      "throughput_mbps": 0.99085156055487,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 33.803374059300594,
+      "bytes_acked": 5189888,
+      "losses": 3
+    },
+    {
+      "time_s": 38.05008720800106,
+      "throughput_mbps": 0.9460430544702698,
+      "cwnd": 3.333333333333334,
+      "inflight": 2,
+      "srtt_ms": 35.16366709657297,
+      "bytes_acked": 5249024,
+      "losses": 3
+    },
+    {
+      "time_s": 38.55024613700516,
+      "throughput_mbps": 0.8783128212360635,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 36.89865087936304,
+      "bytes_acked": 5303936,
+      "losses": 3
+    },
+    {
+      "time_s": 39.050532977998955,
+      "throughput_mbps": 0.8780882565836844,
+      "cwnd": 3.333333333333334,
+      "inflight": 2,
+      "srtt_ms": 38.62273143972555,
+      "bytes_acked": 5358848,
+      "losses": 3
+    },
+    {
+      "time_s": 39.550739780002914,
+      "throughput_mbps": 0.810672702521128,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 39.4006017593561,
+      "bytes_acked": 5409536,
+      "losses": 3
+    },
+    {
+      "time_s": 40.05161300700274,
+      "throughput_mbps": 1.079458774905101,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 31.354169728647047,
+      "bytes_acked": 5477120,
+      "losses": 3
+    },
+    {
+      "time_s": 40.55222712300019,
+      "throughput_mbps": 0.9675156663030787,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 34.07692077771444,
+      "bytes_acked": 5537664,
+      "losses": 3
+    },
+    {
+      "time_s": 41.052677252999274,
+      "throughput_mbps": 0.922817224567108,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 36.17719918254781,
+      "bytes_acked": 5595392,
+      "losses": 3
+    },
+    {
+      "time_s": 41.55329928699939,
+      "throughput_mbps": 0.8775003299193536,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 37.71878914511429,
+      "bytes_acked": 5650304,
+      "losses": 3
+    },
+    {
+      "time_s": 42.05369662400335,
+      "throughput_mbps": 0.8328741365717971,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 38.63826359881639,
+      "bytes_acked": 5702400,
+      "losses": 3
+    },
+    {
+      "time_s": 42.55458543100394,
+      "throughput_mbps": 0.854544948934133,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 40.18149615936056,
+      "bytes_acked": 5755904,
+      "losses": 3
+    },
+    {
+      "time_s": 43.05487182700017,
+      "throughput_mbps": 1.103240072920477,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 29.8344079525213,
+      "bytes_acked": 5824896,
+      "losses": 3
+    },
+    {
+      "time_s": 43.55560158300068,
+      "throughput_mbps": 1.0572728975177197,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 31.459903359146413,
+      "bytes_acked": 5891072,
+      "losses": 3
+    },
+    {
+      "time_s": 44.05693384500046,
+      "throughput_mbps": 0.9436615910432061,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 34.08313448973852,
+      "bytes_acked": 5950208,
+      "losses": 3
+    },
+    {
+      "time_s": 44.55755992000195,
+      "throughput_mbps": 0.9449927273536248,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 35.41220474225656,
+      "bytes_acked": 6009344,
+      "losses": 3
+    },
+    {
+      "time_s": 45.058213171003445,
+      "throughput_mbps": 0.8774456155457748,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 37.30804649675635,
+      "bytes_acked": 6064256,
+      "losses": 3
+    },
+    {
+      "time_s": 45.55822308300412,
+      "throughput_mbps": 0.8785745831362725,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 38.84344457296224,
+      "bytes_acked": 6119168,
+      "losses": 3
+    },
+    {
+      "time_s": 46.05868173500494,
+      "throughput_mbps": 0.810264740910781,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 37.532793334733476,
+      "bytes_acked": 6169856,
+      "losses": 3
+    },
+    {
+      "time_s": 46.558754203004355,
+      "throughput_mbps": 1.0811872970391783,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 31.643344563522987,
+      "bytes_acked": 6237440,
+      "losses": 3
+    },
+    {
+      "time_s": 47.05947623500106,
+      "throughput_mbps": 0.9448116315423407,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 34.20303898678466,
+      "bytes_acked": 6296576,
+      "losses": 3
+    },
+    {
+      "time_s": 47.559615553000185,
+      "throughput_mbps": 0.9459124347444817,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 36.22315071348036,
+      "bytes_acked": 6355712,
+      "losses": 3
+    },
+    {
+      "time_s": 48.059784274002595,
+      "throughput_mbps": 0.8782956261630825,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 37.83700847224086,
+      "bytes_acked": 6410624,
+      "losses": 3
+    },
+    {
+      "time_s": 48.5607956130043,
+      "throughput_mbps": 0.8318534283683751,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 39.02928076578027,
+      "bytes_acked": 6462720,
+      "losses": 3
+    },
+    {
+      "time_s": 49.06106119800097,
+      "throughput_mbps": 0.8330934857387309,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 40.0979764897647,
+      "bytes_acked": 6514816,
+      "losses": 3
+    },
+    {
+      "time_s": 49.56150766400242,
+      "throughput_mbps": 0.877808176986363,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 32.62635753687823,
+      "bytes_acked": 6569728,
+      "losses": 3
+    },
+    {
+      "time_s": 50.06170352800109,
+      "throughput_mbps": 1.0358822159340728,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 31.82157057076771,
+      "bytes_acked": 6634496,
+      "losses": 3
+    },
+    {
+      "time_s": 50.5617233869998,
+      "throughput_mbps": 0.9686655265451116,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 35.04853944247809,
+      "bytes_acked": 6695040,
+      "losses": 3
+    },
+    {
+      "time_s": 51.06290760700358,
+      "throughput_mbps": 0.9214655640924164,
+      "cwnd": 3.5289592309120494,
+      "inflight": 3,
+      "srtt_ms": 33.37968458543363,
+      "bytes_acked": 6752768,
+      "losses": 3
+    },
+    {
+      "time_s": 51.56345811600477,
+      "throughput_mbps": 1.2376772950170578,
+      "cwnd": 3.333495431418433,
+      "inflight": 3,
+      "srtt_ms": 28.060074885654554,
+      "bytes_acked": 6830208,
+      "losses": 3
+    },
+    {
+      "time_s": 52.064281215003575,
+      "throughput_mbps": 1.0795668192638355,
+      "cwnd": 3.3333333369483515,
+      "inflight": 3,
+      "srtt_ms": 30.08067250328869,
+      "bytes_acked": 6897792,
+      "losses": 3
+    },
+    {
+      "time_s": 52.56528737800545,
+      "throughput_mbps": 1.0566895960479799,
+      "cwnd": 3.3333333333334334,
+      "inflight": 3,
+      "srtt_ms": 32.19770918425908,
+      "bytes_acked": 6963968,
+      "losses": 3
+    },
+    {
+      "time_s": 53.06630092600244,
+      "throughput_mbps": 0.9667443164688823,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 33.892053171402324,
+      "bytes_acked": 7024512,
+      "losses": 3
+    },
+    {
+      "time_s": 53.566764421004336,
+      "throughput_mbps": 0.9452997166121143,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 35.994264688344224,
+      "bytes_acked": 7083648,
+      "losses": 3
+    },
+    {
+      "time_s": 54.06836408300296,
+      "throughput_mbps": 0.8757900638322277,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 37.84584566133928,
+      "bytes_acked": 7138560,
+      "losses": 3
+    },
+    {
+      "time_s": 54.568975389003754,
+      "throughput_mbps": 0.8100176626841075,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 39.461264132245056,
+      "bytes_acked": 7189248,
+      "losses": 3
+    },
+    {
+      "time_s": 55.06929844000115,
+      "throughput_mbps": 0.9455650685230244,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 30.39005076656288,
+      "bytes_acked": 7248384,
+      "losses": 3
+    },
+    {
+      "time_s": 55.57030384099926,
+      "throughput_mbps": 1.056691203219178,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 32.35836447164374,
+      "bytes_acked": 7314560,
+      "losses": 3
+    },
+    {
+      "time_s": 56.07081383700279,
+      "throughput_mbps": 0.9452118914257686,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 35.1876460406097,
+      "bytes_acked": 7373696,
+      "losses": 3
+    },
+    {
+      "time_s": 56.571295845998975,
+      "throughput_mbps": 0.8777458372201887,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 36.910247924694524,
+      "bytes_acked": 7428608,
+      "losses": 3
+    },
+    {
+      "time_s": 57.07159313300508,
+      "throughput_mbps": 0.9681283760271298,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 28.310423248637484,
+      "bytes_acked": 7489152,
+      "losses": 3
+    },
+    {
+      "time_s": 57.57264235400362,
+      "throughput_mbps": 1.1240412646039073,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 29.425881654843273,
+      "bytes_acked": 7559552,
+      "losses": 3
+    },
+    {
+      "time_s": 58.07389634200081,
+      "throughput_mbps": 1.0786387997835398,
+      "cwnd": 3.333333333333334,
+      "inflight": 2,
+      "srtt_ms": 31.270814185416988,
+      "bytes_acked": 7627136,
+      "losses": 3
+    },
+    {
+      "time_s": 58.575063718999445,
+      "throughput_mbps": 0.9664475826432672,
+      "cwnd": 3.333333333333334,
+      "inflight": 3,
+      "srtt_ms": 33.394405266955694,
+      "bytes_acked": 7687680,
+      "losses": 3
+    },
+    {
+      "time_s": 59.075532410999585,
+      "throughput_mbps": 0.9452899003717644,
+      "cwnd": 2.9727642979344875,
+      "inflight": 4,
+      "srtt_ms": 27.093889666557743,
+      "bytes_acked": 7746816,
+      "losses": 4
+    },
+    {
+      "time_s": 59.57595040999877,
+      "throughput_mbps": 1.4856060363272712,
+      "cwnd": 3.33439830445818,
+      "inflight": 3,
+      "srtt_ms": 27.89186051454344,
+      "bytes_acked": 7839744,
+      "losses": 4
+    }
+  ]
+}

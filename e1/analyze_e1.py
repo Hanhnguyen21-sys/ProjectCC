@@ -23,7 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA, PLOTS = ROOT / "data" / "e1", ROOT / "plots"
+DATA, PLOTS = ROOT / "plots" / "e1", ROOT / "plots"
 MTU = 1500
 
 TS_RE = re.compile(r"^\s*(\d+\.\d+)\s*$")                 # sample timestamp
@@ -116,7 +116,7 @@ def main():
     fig.suptitle(f"E1 - {a.algo}: cwnd(t) for all {len(traces)} trials",
                  fontsize=11)
     fig.tight_layout()
-    PLOTS.mkdir(exist_ok=True)
+    PLOTS.mkdir(parents=True, exist_ok=True)
     out = PLOTS / f"e1_{a.algo}_cwnd_all.png"
     fig.savefig(out)
     print("saved", out)
