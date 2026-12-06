@@ -744,7 +744,7 @@ CUBIC was considerably less RTT-dependent than Reno. Although its measured RTT r
 
 CUBIC also achieved a higher Jain fairness index of 0.951. This indicates that the two flows shared the bottleneck more evenly.
 
-CUBIC trial 2 slightly favored the longer-RTT flow, with an \($x_0$/$x_1$\) ratio of 0.90. This trial-level variation contributed to CUBIC's throughput-ratio standard deviation, but the overall five-trial result still showed substantially better fairness than Reno.
+CUBIC trial 2 slightly favored the longer-RTT flow, with an \(x_0/x_1\) ratio of 0.90. This trial-level variation contributed to CUBIC's throughput-ratio standard deviation, but the overall five-trial result still showed substantially better fairness than Reno.
 
 #### Queueing Delay and Deviations
 
