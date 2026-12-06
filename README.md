@@ -33,6 +33,32 @@ for i in $(seq $(nproc)); do chrt -i 0 sh -c 'while :; do :; done' & done   # on
 pkill -f 'while :'
 ```
 
+### 1. Environment for experiment 1 and 2
+
+6.8.0-147-generic
+No LSB modules are available.
+Ubuntu 24.04.5 LTS
+2
+Python 3.12.3
+iperf 3.16 (cJSON 1.7.15)
+Linux cc 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:39:52 UTC 2026 aarch64
+Optional features available: CPU affinity setting, IPv6 flow label, SCTP, TCP congestion algorithm setting, sendfile / zerocopy, socket pacing, authentication, bind to device, support IPv4 don't fragment, POSIX threads
+2.3.0
+
+### 2. Environment for experiment 3 and 4
+
+6.6.87.2-microsoft-standard-WSL2
+No LSB modules are available.
+Ubuntu 24.04.1 LTS
+32
+Python 3.13.12
+iperf 3.16 (cJSON 1.7.15)
+Linux aminah-desktop 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 5 18:30:46 UTC 2025 x86_64
+Optional features available: CPU affinity setting, IPv6 flow label, SCTP, TCP congestion algorithm setting, sendfile / zerocopy, socket pacing, authentication, bind to device, support IPv4 don't fragment, POSIX threads
+2.3.0
+
+### 3. Environment for experiment 5,6,7
+
 ### Experiment
 
 ### 1. Start the network
